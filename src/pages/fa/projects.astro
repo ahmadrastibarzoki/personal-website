@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 const title='پروژه‌ها | احمد راستی برزکی';
-const description='پروژه‌های عمومی احمد راستی برزکی در یادگیری ماشین روی گراف، مهندسی تحلیل داده و یکپارچه‌سازی داده.';
+const description='نمونه‌کارهای فنی و آموزشی احمد راستی برزکی در هوش مصنوعی، یادگیری ماشین روی گراف و مهندسی داده.';
 const projects=[
   ['Graph ML · Python','Graph Anomaly Detection','بازسازی پژوهشی یک روش تشخیص ناهنجاری مبتنی بر graph autoencoder با GAT و MST-geodesic regularization.','/images/project-graph-anomaly-960.webp','https://github.com/ahmadrastibarzoki/graph-anomaly-detection'],
   ['Analytics Engineering · Python','Retail Analytics Engineering','پروژه clean-room و قابل بازتولید برای تحلیل خرده‌فروشی با داده synthetic، validation، مدل‌سازی بُعدی، تست و CI.','/images/project-retail-analytics-960.webp','https://github.com/ahmadrastibarzoki/retail-analytics-engineering'],
@@ -9,8 +9,15 @@ const projects=[
 ];
 ---
 <BaseLayout title={title} description={description} image="/images/project-retail-analytics.png" imageAlt="پروژه‌های احمد راستی برزکی" lang="fa">
-  <section class="page-hero"><div class="container"><p class="eyebrow">پروژه‌ها</p><h1>پروژه‌هایی از مسیر کاری و پژوهشی من</h1><p class="lead">نمونه‌هایی از کارهای عمومی من در یادگیری ماشین، مهندسی تحلیل داده و یکپارچه‌سازی سیستم‌های داده.</p></div></section>
+  <section class="page-hero"><div class="container"><p class="eyebrow">پروژه‌ها</p><h1>پروژه‌هایی از مسیر کاری و پژوهشی من</h1><p class="lead">نمونه‌هایی از کارهای آموزشی و فنی من در هوش مصنوعی، یادگیری ماشین و مهندسی داده.</p></div></section>
   <section class="section"><div class="container grid">
+      <a class="card" href="/fa/projects/applied-ai-masterclass">
+        <img class="project-image" src="/images/applied-ai-course-path.svg" width="1600" height="900" alt="نقشه دوره سه سطحی هوش مصنوعی کاربردی" loading="lazy" decoding="async" />
+        <span class="tag">نمونه‌کار آموزشی · طراحی دوره · AI</span>
+        <h3>دوره هوش مصنوعی کاربردی — پله به پله</h3>
+        <p>طراحی و ضبط ۲۸ جلسه در سه سطح؛ از مبانی هوش مصنوعی تا کاربردهای حرفه‌ای، اتوماسیون و عامل‌های هوشمند. جزئیات دوره و لینک ثبت‌نام رسمی.</p>
+      </a>
+
       <a class="card" href="https://github.com/ahmadrastibarzoki/ChatHandoffKit" target="_blank" rel="noopener noreferrer" aria-label="مخزن متن‌باز ChatHandoffKit">
         <div style="min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:1.5rem;border-radius:1rem;background:linear-gradient(135deg,#08182f,#102f49);color:#f8fafc" dir="ltr">
           <span style="color:#8ddcdb;font-size:.8rem;letter-spacing:.11em">OPEN SOURCE · PYTHON</span>

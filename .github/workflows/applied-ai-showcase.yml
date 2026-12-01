@@ -1,0 +1,75 @@
+name: Applied AI course showcase quality gate
+on:
+  pull_request:
+    paths:
+      - "showcases/applied-ai-masterclass/**"
+      - "src/components/AppliedAICourseCaseStudy.astro"
+      - "src/pages/**/applied-ai-masterclass.astro"
+      - "src/pages/projects.astro"
+      - "src/pages/fa/projects.astro"
+      - "src/pages/services.astro"
+      - "src/pages/fa/services.astro"
+      - "src/pages/sitemap.xml.ts"
+      - "public/images/applied-ai-course-path.svg"
+      - ".github/workflows/applied-ai-showcase.yml"
+  push:
+    branches: [main]
+    paths:
+      - "showcases/applied-ai-masterclass/**"
+      - "src/components/AppliedAICourseCaseStudy.astro"
+      - "src/pages/**/applied-ai-masterclass.astro"
+      - "src/pages/projects.astro"
+      - "src/pages/fa/projects.astro"
+      - "src/pages/services.astro"
+      - "src/pages/fa/services.astro"
+      - "src/pages/sitemap.xml.ts"
+      - "public/images/applied-ai-course-path.svg"
+      - ".github/workflows/applied-ai-showcase.yml"
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m unittest discover -s showcases/applied-ai-masterclass -p "test_*.py" -v
+      - run: python showcases/applied-ai-masterclass/examples.py
+  website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify portfolio routes, language metadata, enrollment and source boundaries
+        run: |
+          set -eu
+          SLUG=applied-ai-masterclass
+          for lang in "" fa/; do
+            page="dist/${lang}projects/$SLUG/index.html"
+            test -f "$page"
+            grep -q 'rel="canonical"' "$page"
+            grep -q 'hreflang="en"' "$page"
+            grep -q 'hreflang="fa"' "$page"
+            grep -q 'BreadcrumbList' "$page"
+            grep -q '"@type":"Course"' "$page"
+            grep -q 'https://www.pellebepelle.com/landing/' "$page"
+            grep -q 'showcases/applied-ai-masterclass' "$page"
+            grep -q "projects/$SLUG" "dist/${lang}projects/index.html"
+            grep -q "projects/$SLUG" "dist/${lang}services/index.html"
+          done
+          grep -q '/projects/applied-ai-masterclass' dist/sitemap.xml
+          grep -q '/fa/projects/applied-ai-masterclass' dist/sitemap.xml
+          grep -q 'dir="rtl"' "dist/fa/projects/$SLUG/index.html"
+          test -f dist/images/applied-ai-course-path.svg
+          test -z "$(find dist -type f \( -name examples.py -o -name test_examples.py \) -print -quit)"
