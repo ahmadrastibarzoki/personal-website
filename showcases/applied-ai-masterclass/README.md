@@ -1,4 +1,6 @@
-# Applied AI course — independent public showcase
+# Applied AI course — independent public showcase (historical snapshot)
+
+**Moved to the [standalone applied-ai-masterclass repository](https://github.com/ahmadrastibarzoki/applied-ai-masterclass).** This directory is retained as a tested historical snapshot for existing links. Use the independent repository for current documentation and examples.
 
 Portfolio companion to the three-level Persian applied AI course designed and recorded by Ahmad Rasti Barzoki for **Pelle be Pelle** in 2026. The 28-session structure is AI User (7), AI Power User (12), and AI Professional (9). The commercial course is offered by the training provider.
 
