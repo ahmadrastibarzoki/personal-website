@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { lang: 'en' | 'fa' }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const prefix = fa ? '/fa' : '';
+const path = prefix + '/projects/applied-ai-masterclass';
+const official = 'https://www.pellebepelle.com/landing/';
+const samples = 'https://github.com/ahmadrastibarzoki/personal-website/tree/main/showcases/applied-ai-masterclass';
+const title = fa ? 'دوره هوش مصنوعی کاربردی پله به پله | احمد راستی برزکی' : 'Applied AI Course for Pelle be Pelle | Ahmad Rasti Barzoki';
+const description = fa ? 'نمونه‌کار طراحی و ضبط دوره سه‌سطحی هوش مصنوعی کاربردی پله به پله، ۲۸ جلسه از پرامپت‌نویسی تا اتوماسیون و عامل‌های هوشمند، با لینک رسمی ثبت‌نام.' : 'A portfolio case study of a 28-session, three-level applied AI course designed and recorded for Pelle be Pelle, from AI fundamentals to automation and AI agents.';
+const levels = fa ? [
+  { n: '۰۱', label: 'AI User', count: '۷ جلسه', heading: 'مبانی و استفاده کاربردی', text: 'مفاهیم هوش مصنوعی، انتخاب ابزار، کار با دستیارها، پرامپت‌نویسی، کاربرد در کار و یادگیری، بررسی منابع و صحت پاسخ‌ها.' },
+  { n: '۰۲', label: 'AI Power User', count: '۱۲ جلسه', heading: 'کاربردهای حرفه‌ای', text: 'تحقیق، اسناد و داده، تولید محتوا، ساخت و بررسی وب‌سایت، SEO و تحلیل عملکرد، ابزارهای تصویری و ویدئویی و خروجی‌های حرفه‌ای.' },
+  { n: '۰۳', label: 'AI Professional', count: '۹ جلسه', heading: 'اتوماسیون و سیستم‌های عامل‌محور', text: 'طراحی گردش‌کار، Skills، API و Webhook، n8n، Make و Zapier، ابزار و حافظه عامل، RAG، MCP، مدل محلی و نقشه راه حل مسئله.' }
+] : [
+  { n: '01', label: 'AI User', count: '7 sessions', heading: 'Foundations & practical use', text: 'AI concepts, tool selection, assistants, prompting, work and learning applications, source checking and output verification.' },
+  { n: '02', label: 'AI Power User', count: '12 sessions', heading: 'Professional applications', text: 'Research, documents, data, content creation, websites and SEO, analytics, visual and video tools, and practical professional outputs.' },
+  { n: '03', label: 'AI Professional', count: '9 sessions', heading: 'Automation & agentic systems', text: 'Workflow design, reusable skills, APIs and webhooks, n8n, Make and Zapier, agent tools and memory, RAG, MCP, local models and a problem-solving roadmap.' }
+];
+const facts = fa ? [
+  ['۳ سطح', 'مسیر یادگیری'], ['۲۸ جلسه', 'دامنه طراحی و ضبط'], ['فارسی', 'زبان آموزش'], ['آفلاین', 'شیوه ارائه مجموعه']
+] : [['3 levels','Learning path'],['28 sessions','Designed and recorded scope'],['Persian','Teaching language'],['Recorded','Provider delivery format']];
+const courseName = fa ? 'دوره هوش مصنوعی کاربردی' : 'Applied AI Course';
+const schema = [{
+  '@type': 'WebPage',
+  '@id': 'https://ahmadrastibarzoki.ir' + path + '#webpage',
+  name: title,
+  description,
+  inLanguage: lang,
+  mainEntity: { '@id': 'https://ahmadrastibarzoki.ir/projects/applied-ai-masterclass#course' }
+},{
+  '@type': 'Course',
+  '@id': 'https://ahmadrastibarzoki.ir/projects/applied-ai-masterclass#course',
+  name: courseName,
+  description,
+  inLanguage: 'fa',
+  url: official,
+  provider: { '@type': 'Organization', name: 'Pelle be Pelle', url: 'https://www.pellebepelle.com/' },
+  creator: { '@id': 'https://ahmadrastibarzoki.ir/#person' }
+},{
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: fa ? 'خانه' : 'Home', item: 'https://ahmadrastibarzoki.ir' + (prefix || '/') },
+    { '@type': 'ListItem', position: 2, name: fa ? 'پروژه‌ها' : 'Projects', item: 'https://ahmadrastibarzoki.ir' + prefix + '/projects' },
+    { '@type': 'ListItem', position: 3, name: courseName, item: 'https://ahmadrastibarzoki.ir' + path }
+  ]
+}];
+---
+<BaseLayout title={title} description={description} lang={lang} schema={schema} image="/images/applied-ai-course-path.svg" imageAlt={fa ? 'نقشه سه سطح هوش مصنوعی کاربردی؛ از مبانی تا کاربرد حرفه‌ای و اتوماسیون' : 'Three-level applied AI learning path from foundations to applications and automation'}>
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">{fa ? 'نمونه‌کار آموزشی · طراحی دوره · ۱۴۰۵' : 'Educational case study · Curriculum design · 2026'}</p>
+      <h1>{fa ? 'دوره هوش مصنوعی کاربردی؛ پله به پله' : 'Applied AI Course — Pelle be Pelle'}</h1>
+      <p class="lead">{fa ? 'از اولین گفت‌وگو با هوش مصنوعی تا طراحی یک گردش‌کار و دستیار هوشمند؛ تجربه طراحی و تدریس یک مسیر سه‌سطحی برای مجموعه پله به پله.' : 'From the first conversation with AI to designing an intelligent workflow: a three-level learning experience I designed and taught for Pelle be Pelle.'}</p>
+      <div class="actions">
+        <a class="button primary" href={official} target="_blank" rel="noopener noreferrer">{fa ? 'مشاهده و خرید از سایت رسمی پله به پله' : 'View course & register with Pelle be Pelle'}</a>
+        <a class="button" href="#learning-path">{fa ? 'مسیر یادگیری' : 'Learning path'}</a>
+      </div>
+      <p class="course-note">{fa ? 'ثبت‌نام، پرداخت، دسترسی به ویدئوها و شرایط پشتیبانی از طریق مجموعه پله به پله است؛ این صفحه نمونه‌کار مدرس است.' : 'Enrollment, payment, video access and support terms are handled by Pelle be Pelle. This is the instructor’s portfolio case study.'}</p>
+      <img class="course-cover" src="/images/applied-ai-course-path.svg" width="1600" height="900" alt={fa ? 'سه مرحله یادگیری؛ AI User، AI Power User و AI Professional' : 'AI User, AI Power User and AI Professional learning stages'} decoding="async" />
+      <div class="course-facts">
+        {facts.map(([value, label]) => <div><strong>{value}</strong><span>{label}</span></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="section"><div class="container">
+    <p class="eyebrow">{fa ? 'نقش من و مسئله آموزشی' : 'My role & the learning problem'}</p>
+    <h2>{fa ? 'از معرفی ابزار به توانایی حل مسئله' : 'Teach problem-solving, not just tool usage'}</h2>
+    <p>{fa ? 'مسئله این بود که فراگیر صرفاً فهرستی از قابلیت‌های ابزارها یاد نگیرد. مسیر را از تعریف مسئله و انتخاب قابلیت مناسب شروع کردم و به تمرین، ارزیابی خروجی و طراحی سیستم رساندم. نقش من طراحی سیلابس، آماده‌سازی محتوا و نمونه‌های آموزشی و تدریس و ضبط دوره بود.' : 'The challenge was to move beyond feature tours. I designed the sequence around problem definition, choosing an appropriate capability, practical work, evaluating results and ultimately designing a system. My role covered curriculum design, teaching materials, demonstrations, instruction and recording.'}</p>
+    <p>{fa ? 'طراحی بر استفاده از ابزارهای رایگان تا حد امکان، مثال‌های کاربردی و کنترل خروجی استوار بود. خرید اشتراک تازه پیش‌نیاز مسیر پایه نیست؛ امکانات سرویس‌ها ممکن است تغییر کند.' : 'The design emphasizes free-first tooling where feasible, practical examples and output checks. A new paid subscription is not a requirement for the core learning path; service capabilities can change.'}</p>
+  </div></section>
+  <section class="section" id="learning-path"><div class="container">
+    <p class="eyebrow">{fa ? 'معماری آموزشی' : 'Curriculum architecture'}</p>
+    <h2>{fa ? 'سه سطح، یک مسیر پیوسته' : 'Three levels, one connected path'}</h2>
+    <div class="grid course-levels">
+      {levels.map(level => <article class="card">
+        <span class="tag">{level.n} · {level.count}</span>
+        <h3 dir="ltr">{level.label}</h3>
+        <strong>{level.heading}</strong><p>{level.text}</p>
+      </article>)}
+    </div>
+    <p class="course-note">{fa ? 'این‌ها محورهای سطح‌بندی‌شده دوره‌اند، نه فهرست کامل ویدئوها. ضبط ۲۸ جلسه به پایان رسیده است؛ زمان کل نسخه نهایی و نتایج یادگیری فراگیران هنوز مستقلاً اندازه‌گیری نشده‌اند.' : 'These are high-level themes, not a complete video-by-video inventory. Recording of the 28-session scope is complete; final edited runtime and learner outcomes have not been independently measured.'}</p>
+  </div></section>
+  <section class="section"><div class="container">
+    <p class="eyebrow">{fa ? 'نمونه فنی عمومی' : 'Public engineering examples'}</p>
+    <h2>{fa ? 'تمرین مستقل، قابل اجرا و قابل آزمون' : 'Independent, executable, testable examples'}</h2>
+    <p>{fa ? 'برای نمایش رویکرد آموزشی، نمونه‌های کوچک مستقلی شامل قرارداد مسئله، بررسی شواهد، مسیریابی درخواست با کنترل انسانی و پرس‌وجوی فقط‌خواندنی موجودی ایجاد شده‌اند. مثال‌ها با داده ساختگی و Python استاندارد اجرا می‌شوند؛ مدل زبانی یا اتصال واقعی در آن‌ها وجود ندارد.' : 'Independent miniature examples illustrate task contracts, evidence checks, request routing with human review, and read-only inventory lookup. They run with fictional data and the Python standard library; they do not call a live LLM or external integration.'}</p>
+    <div class="actions"><a class="button" href={samples} target="_blank" rel="noopener noreferrer">{fa ? 'مشاهده کد و آزمون‌ها در GitHub' : 'Inspect examples and tests on GitHub'}</a></div>
+    <p class="course-note">{fa ? 'ویدئوها، اسلایدها و تمرین‌های تجاری دوره در این نمونه عمومی بازنشر نشده‌اند.' : 'The commercial videos, slides and course exercises are not redistributed in this public example.'}</p>
+  </div></section>
+  <section class="section"><div class="container">
+    <div class="card course-cta">
+      <p class="eyebrow">{fa ? 'شروع یادگیری یا همکاری' : 'Learn or collaborate'}</p>
+      <h2>{fa ? 'مسیر مناسب خودتان را انتخاب کنید' : 'Choose the path that fits your needs'}</h2>
+      <p>{fa ? 'برای خرید و جزئیات به‌روز دوره به سایت رسمی مجموعه بروید. برای طراحی آموزش یا کارگاه اختصاصی سازمانی، از مسیر همکاری با من استفاده کنید.' : 'Visit the provider for current course details and enrollment. For tailored team training or workshops, explore my professional services.'}</p>
+      <div class="actions"><a class="button primary" href={official} target="_blank" rel="noopener noreferrer">{fa ? 'سایت رسمی دوره و ثبت‌نام' : 'Official course & enrollment'}</a><a class="button" href={prefix + '/services#project-inquiry'}>{fa ? 'درخواست آموزش سازمانی' : 'Discuss team training'}</a></div>
+      <a href={prefix + '/projects'}>{fa ? 'بازگشت به پروژه‌ها' : 'Back to projects'}</a>
+    </div>
+  </div></section>
+</BaseLayout>
+<style>
+  .course-cover{display:block;width:100%;height:auto;max-width:1000px;margin:2rem auto 1.5rem;border-radius:1rem}
+  .course-note{font-size:.92rem;opacity:.8;max-width:80ch;margin-top:1rem;line-height:1.75}
+  .course-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+  .course-facts div{display:flex;flex-direction:column;gap:.3rem;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 18%,transparent);padding:1rem;border-radius:.75rem}
+  .course-facts strong{font-size:clamp(1.2rem,2.5vw,1.8rem)}
+  .course-facts span{font-size:.86rem;opacity:.8}
+  .course-levels .card{min-width:0}
+  .course-cta{padding:clamp(1.2rem,3vw,2rem)}
+  @media(max-width:720px){.course-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

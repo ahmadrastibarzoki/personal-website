@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Applied AI — Three-level learning path</title><desc id="d">Original portfolio illustration: seven AI User sessions, twelve AI Power User sessions and nine AI Professional sessions, twenty-eight total.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081827"/><stop offset="1" stop-color="#173a50"/></linearGradient><pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" fill="none" stroke="#aad0dd" stroke-opacity=".06"/></pattern></defs>
+<rect width="1600" height="900" rx="28" fill="url(#bg)"/><rect width="1600" height="900" rx="28" fill="url(#grid)"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="84" y="84" width="76" height="8" rx="4" fill="#67d5c9"/>
+<text x="84" y="144" font-size="26" fill="#85dace" font-weight="700" letter-spacing="3">EDUCATIONAL CASE STUDY · 2026</text>
+<text x="80" y="244" font-size="79" fill="#f3f8fc" font-weight="700">Applied AI</text>
+<text x="85" y="305" font-size="33" fill="#bdd8e7">From understanding AI to designing intelligent systems.</text>
+<g fill="#f2f8fb" stroke="#9bd1db" stroke-width="2">
+<rect x="84" y="385" width="444" height="304" rx="22"/>
+<rect x="578" y="385" width="444" height="304" rx="22"/>
+<rect x="1072" y="385" width="444" height="304" rx="22"/>
+</g>
+<g stroke="#76d5ce" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M539 536h28m-11-11 11 11-11 11"/><path d="M1033 536h28m-11-11 11 11-11 11"/></g>
+<g font-size="24" font-weight="700" fill="#287c79"><text x="114" y="439">01 · 7 SESSIONS</text><text x="608" y="439">02 · 12 SESSIONS</text><text x="1102" y="439">03 · 9 SESSIONS</text></g>
+<g font-size="39" font-weight="700" fill="#132f46"><text x="114" y="508">AI User</text><text x="608" y="508">AI Power User</text><text x="1102" y="508">AI Professional</text></g>
+<g font-size="26" fill="#456074"><text x="114" y="563">Foundations &amp; prompting</text><text x="114" y="608">Responsible everyday use</text><text x="608" y="563">Research, data &amp; content</text><text x="608" y="608">Professional outputs</text><text x="1102" y="563">Workflows &amp; automation</text><text x="1102" y="608">AI agents &amp; integrations</text></g>
+<path d="M84 743H1516" stroke="#80c4cb" stroke-opacity=".5" stroke-width="2"/>
+<text x="84" y="804" fill="#f3f8fc" font-size="35" font-weight="700">28 sessions · 3 levels · Problem-first learning</text>
+<text x="84" y="855" fill="#b7cfdc" font-size="22">Designed and taught by Ahmad Rasti Barzoki for Pelle be Pelle</text>
+</g></svg>
