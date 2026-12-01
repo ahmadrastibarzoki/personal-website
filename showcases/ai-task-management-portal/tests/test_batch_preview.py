@@ -28,6 +28,7 @@ class BatchPreviewTests(unittest.TestCase):
         self.assertIs(result["write_enabled"], False)
         self.assertEqual(result["items"][1]["reason"], "Needs revision")
         self.assertTrue(all(i["write_enabled"] is False for i in result["items"]))
+        self.assertTrue(all(i["status"] == "PREVIEW_ONLY" for i in result["items"]))
 
     def test_one_valid_item(self):
         self.assertEqual(preview_batch([item()])["count"], 1)
@@ -89,6 +90,22 @@ class BatchPreviewTests(unittest.TestCase):
         preview_batch(rows)
         self.assertEqual(rows, expected)
         self.assertEqual(TASKS, before)
+
+    def test_denied_batch_leaves_input_and_records_unchanged(self):
+        rows = [item(), item("DEMO-103", team="demo-design")]
+        expected = [dict(i) for i in rows]
+        before = dict(TASKS)
+        self.assert_denied(rows, "item_1:team_out_of_scope")
+        self.assertEqual(rows, expected)
+        self.assertEqual(TASKS, before)
+
+    def test_preview_mutation_does_not_change_fictional_task(self):
+        first = preview_batch([item()])
+        first["items"][0]["task_title"] = "Altered preview"
+        first["items"][0]["write_enabled"] = True
+        second = preview_batch([item()])
+        self.assertNotEqual(second["items"][0]["task_title"], "Altered preview")
+        self.assertIs(second["items"][0]["write_enabled"], False)
 
 
 if __name__ == "__main__":
