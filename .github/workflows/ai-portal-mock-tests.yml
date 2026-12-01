@@ -5,6 +5,11 @@ on:
     paths:
       - "showcases/ai-task-management-portal/**"
       - ".github/workflows/ai-portal-mock-tests.yml"
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - "showcases/ai-task-management-portal/**"
+      - ".github/workflows/ai-portal-mock-tests.yml"
   workflow_dispatch:
 
 permissions:
@@ -25,3 +30,34 @@ jobs:
         run: python -m unittest discover -s showcases/ai-task-management-portal/tests -v
       - name: Display safe example
         run: python showcases/ai-task-management-portal/demo.py
+      - name: Verify batch CLI output stays non-executable
+        run: |
+          python showcases/ai-task-management-portal/batch_preview.py > /tmp/batch-preview.json
+          python - <<'PY'
+          import json
+          with open("/tmp/batch-preview.json", encoding="utf-8") as f:
+              result = json.load(f)
+          assert result["status"] == "PREVIEW_ONLY"
+          assert result["write_enabled"] is False
+          assert result["count"] == len(result["items"]) == 2
+          assert all(x["status"] == "PREVIEW_ONLY" and x["write_enabled"] is False for x in result["items"])
+          PY
+
+  website-build:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify bilingual website and exclude Python showcase source from public build
+        run: |
+          test -f dist/index.html
+          test -f dist/fa/index.html
+          test -f dist/sitemap.xml
+          test -f dist/rss.xml
+          test -z "$(find dist -type f -name 'batch_preview.py' -print -quit)"
