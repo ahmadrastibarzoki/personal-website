@@ -36,7 +36,7 @@ def preview_batch(requests: object) -> dict[str, object]:
         if keys != _REQUIRED_FIELDS and keys != _ALLOWED_FIELDS:
             raise PreviewDenied(f"item_{index}:invalid_fields")
 
-        for key in _REQUIRED_FIELDS:
+        for key in sorted(_REQUIRED_FIELDS):
             if not isinstance(request[key], str):
                 raise PreviewDenied(f"item_{index}:invalid_{key}_type")
         reason = request.get("reason", "")
