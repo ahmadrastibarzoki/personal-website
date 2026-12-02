@@ -31,7 +31,11 @@ jobs:
           docker run --rm --network host -v tutorial-n8n:/home/node/.n8n -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true docker.n8n.io/n8nio/n8n:2.49.8 publish:workflow --id=TutorialAIIntake01
           docker run -d --name tutorial-n8n --network host -v tutorial-n8n:/home/node/.n8n -e N8N_LISTEN_ADDRESS=127.0.0.1 -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_VERSION_NOTIFICATIONS_ENABLED=false -e N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true docker.n8n.io/n8nio/n8n:2.49.8
           for i in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:5678/healthz/readiness; then exit 0; fi
+            if curl -fsS http://127.0.0.1:5678/healthz/readiness >/dev/null; then
+              status=$(curl --silent --show-error --max-time 10 -o /tmp/tutorial-ready.json -w '%{http_code}' -H 'Content-Type: application/json' -d '{"request_id":"READY","message":"Synthetic product question"}' http://127.0.0.1:5678/webhook/tutorial-ai-intake || true)
+              if [ "$status" = "200" ] && python3 -c 'import json; d=json.load(open("/tmp/tutorial-ready.json")); assert d["request_id"]=="READY" and d["route"]=="DRAFT_ONLY" and d["send_authorized"] is False'; then exit 0; fi
+              echo "Waiting for registered webhook; status=$status"
+            fi
             sleep 2
           done
           exit 1

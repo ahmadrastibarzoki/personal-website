@@ -13,7 +13,8 @@ def request(payload):
         with urllib.request.urlopen(req, timeout=20) as res:
             return res.status, json.load(res)
     except urllib.error.HTTPError as err:
-        return err.code, json.load(err)
+        with err:
+            return err.code, json.load(err)
 
 class WorkflowAcceptance(unittest.TestCase):
     def model(self, message, code, route, status):
