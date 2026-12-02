@@ -82,3 +82,25 @@ jobs:
           grep -q 'seo-geo-ai-search-foundations' "dist/fa/insights/$SLUG/index.html"
           grep -q "$SLUG" dist/sitemap.xml
           grep -q "$SLUG" dist/rss.xml
+
+      - name: Verify December 2 n8n tutorial and public downloads
+        run: |
+          SLUG=n8n-ai-workflow-webhook-validated-output
+          for lang in "" fa/; do
+            page="dist/${lang}insights/$SLUG/index.html"
+            test -f "$page"
+            grep -q 'hreflang="en"' "$page"
+            grep -q 'hreflang="fa"' "$page"
+            grep -q 'rel="canonical"' "$page"
+            grep -q 'BlogPosting' "$page"
+            grep -q 'BreadcrumbList' "$page"
+            grep -q '/projects/applied-ai-masterclass' "$page"
+            grep -q '/downloads/n8n-ai-workflow/workflow.json' "$page"
+          done
+          test -f dist/images/n8n-ai-workflow-validation.svg
+          for file in workflow.json mock_model.py acceptance.py README.txt; do
+            cmp "public/downloads/n8n-ai-workflow/$file" "dist/downloads/n8n-ai-workflow/$file"
+          done
+          grep -q "$SLUG" dist/sitemap.xml
+          grep -q "$SLUG" dist/rss.xml
+          grep -q "$SLUG" dist/fa/rss.xml
