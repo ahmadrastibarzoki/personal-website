@@ -4,7 +4,7 @@ description: "Build an n8n AI workflow with a POST webhook, model HTTP request, 
 summary: "An independent hands-on tutorial for building a six-node AI-assisted request intake workflow. Run a deterministic local model API fixture, test successful and rejected requests, then understand how to replace the fixture with a real provider safely."
 category: "AI Automation & Engineering"
 datePublished: 2026-12-02
-dateModified: 2026-12-02
+dateModified: 2026-12-04
 keywords:
   - "n8n AI workflow"
   - "n8n webhook tutorial"
@@ -45,11 +45,11 @@ The approach complements my [Applied AI course case study](/projects/applied-ai-
 
 ## 1. Download the runnable example
 
-Save all four files in one directory:
+Download the [complete ZIP package](/downloads/n8n-ai-workflow/n8n-ai-workflow.zip) and extract it to one directory. Alternatively, get the four files individually below or use the [GitHub source folder](https://github.com/ahmadrastibarzoki/personal-website/tree/main/public/downloads/n8n-ai-workflow). The archive is generated at build time from the same four source files used for the integration test.
 
 - [workflow.json — import into n8n](/downloads/n8n-ai-workflow/workflow.json)
-- [mock_model.py — local model API simulator](/downloads/n8n-ai-workflow/mock_model.py)
-- [acceptance.py — automated HTTP checks](/downloads/n8n-ai-workflow/acceptance.py)
+- [mock_model.py — local model API simulator](https://github.com/ahmadrastibarzoki/personal-website/blob/main/public/downloads/n8n-ai-workflow/mock_model.py)
+- [acceptance.py — automated HTTP checks](https://github.com/ahmadrastibarzoki/personal-website/blob/main/public/downloads/n8n-ai-workflow/acceptance.py)
 - [README.txt — setup and scope](/downloads/n8n-ai-workflow/README.txt)
 
 You need a local n8n instance and Python 3. No external API key is required for the fixture. The example uses a localhost-only setup; do not expose this unauthenticated webhook to the internet. Use a disposable instance for testing rather than an existing production environment.

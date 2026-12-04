@@ -32,7 +32,11 @@ const {
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const socialImageURL = new URL(image, Astro.site);
+// SVG diagrams stay in articles; share cards use a prerendered raster version.
+const shareImage = /^\/images\/[a-z0-9-]+\.svg$/.test(image)
+  ? image.replace('/images/', '/og/').replace(/\.svg$/, '.png')
+  : image;
+const socialImageURL = new URL(shareImage, Astro.site);
 const isFa = lang === 'fa';
 const currentPath = Astro.url.pathname;
 const autoAlt = isFa
@@ -79,7 +83,7 @@ const personSchema = {
     'https://github.com/ahmadrastibarzoki',
     'https://scholar.google.com/citations?user=oDTmVngAAAAJ&hl=en',
     'https://orcid.org/0009-0002-7820-1497',
-    'https://x.com/ahmadrasti75',
+    'https://x.com/AhmadRastiB',
     'https://t.me/ahmadrastibarzoki'
   ],
   jobTitle: 'Technology Leader, Data Scientist and AI/ML Researcher',
@@ -215,7 +219,7 @@ const structuredData = {
     {articleTags.map((tag) => <meta property="article:tag" content={tag} />)}
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:creator" content="@ahmadrasti75" />
+    <meta name="twitter:creator" content="@AhmadRastiB" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
@@ -452,14 +456,53 @@ const structuredData = {
 
         const href = link.getAttribute('href') || '';
         const pagePath = window.location.pathname;
+        let destination;
+        try {
+          destination = new URL(href, window.location.href);
+        } catch { return; }
+        const hostname = destination.hostname.toLowerCase();
+        const path = destination.pathname.replace(/\/$/, '');
+        const lowerPath = path.toLowerCase();
+        const isHttps = destination.protocol === 'https:';
+        const sameOrigin = destination.origin === window.location.origin;
+        const tutorialPrefix = '/downloads/n8n-ai-workflow/';
+        const tutorialAssets = new Set(['n8n-ai-workflow.zip','workflow.json','mock_model.py','acceptance.py','README.txt']);
+        const assetName = path.startsWith(tutorialPrefix) ? path.slice(tutorialPrefix.length) : '';
+        const tutorialRepo = '/ahmadrastibarzoki/personal-website';
+        const tutorialSource = lowerPath === tutorialRepo + '/tree/main/public/downloads/n8n-ai-workflow'
+          || lowerPath.startsWith(tutorialRepo + '/blob/main/public/downloads/n8n-ai-workflow/');
 
         let eventName = null;
         const parameters = {
           page_path: pagePath
         };
 
+        // Track intent only, not a confirmed purchase or completed transfer.
+        if (isHttps && ['pellebepelle.com','www.pellebepelle.com'].includes(hostname) && path === '/landing') {
+          eventName = 'course_enrollment_click';
+          parameters.course = 'applied_ai_masterclass';
+        }
+        else if (sameOrigin && tutorialAssets.has(assetName)) {
+          eventName = 'tutorial_download_click';
+          parameters.tutorial = 'n8n_ai_workflow';
+          parameters.asset = assetName;
+        }
+        else if (isHttps && hostname === 'github.com' && tutorialSource) {
+          eventName = 'tutorial_source_click';
+          parameters.tutorial = 'n8n_ai_workflow';
+        }
+        else if (isHttps && hostname === 'github.com' &&
+          (lowerPath === '/ahmadrastibarzoki/applied-ai-masterclass' || lowerPath.startsWith('/ahmadrastibarzoki/applied-ai-masterclass/'))) {
+          eventName = 'project_click';
+          parameters.project = 'applied_ai_masterclass';
+        }
+        else if (isHttps && hostname === 'github.com' &&
+          (lowerPath === '/ahmadrastibarzoki/chathandoffkit' || lowerPath.startsWith('/ahmadrastibarzoki/chathandoffkit/'))) {
+          eventName = 'project_click';
+          parameters.project = 'chathandoffkit';
+        }
         // CV PDF download
-        if (href.includes('/cv/Ahmad_Rasti_Barzoki_CV.pdf')) {
+        else if (href.includes('/cv/Ahmad_Rasti_Barzoki_CV.pdf')) {
           eventName = 'cv_download';
           parameters.asset = 'public_cv';
         }
@@ -519,7 +562,7 @@ const structuredData = {
           eventName = 'profile_click';
           parameters.platform = 'orcid';
         }
-        else if (href.includes('x.com/ahmadrasti75')) {
+        else if (isHttps && ['x.com','twitter.com'].includes(hostname) && lowerPath === '/ahmadrastib') {
           eventName = 'profile_click';
           parameters.platform = 'x';
         }
