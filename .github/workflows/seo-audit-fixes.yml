@@ -1,0 +1,49 @@
+name: SEO audit regression gate
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "public/images/**"
+      - "public/downloads/n8n-ai-workflow/**"
+      - "package*.json"
+      - "tests/seo-audit/**"
+      - ".github/workflows/seo-audit-fixes.yml"
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "public/images/**"
+      - "public/downloads/n8n-ai-workflow/**"
+      - "package*.json"
+      - "tests/seo-audit/**"
+      - ".github/workflows/seo-audit-fixes.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Test actual built analytics handler (no real Google traffic)
+        run: node --test tests/seo-audit/analytics.test.mjs
+      - name: Verify all built metadata, raster cards and exact ZIP bytes
+        run: python3 tests/seo-audit/check_build.py
+      - name: Verify assets over local HTTP
+        run: |
+          set -eu
+          python3 -m http.server 8767 --bind 127.0.0.1 --directory dist >/tmp/seo-audit-http.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" || true' EXIT
+          curl --retry 5 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8767/downloads/n8n-ai-workflow/n8n-ai-workflow.zip -o /tmp/tutorial.zip
+          cmp /tmp/tutorial.zip dist/downloads/n8n-ai-workflow/n8n-ai-workflow.zip
+          curl -fsS http://127.0.0.1:8767/og/n8n-ai-workflow-validation.png -o /tmp/tutorial.png
+          cmp /tmp/tutorial.png dist/og/n8n-ai-workflow-validation.png

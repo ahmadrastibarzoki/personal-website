@@ -4,7 +4,7 @@ description: "ساخت گردش‌کار هوش مصنوعی در n8n با Webho
 summary: "آموزش مستقل و پروژه‌محور ساخت گردش‌کار شش‌نودی برای دسته‌بندی درخواست ساختگی مشتری. پاسخ مدل با شبیه‌ساز محلی قابل تکرار است و مسیرهای موفق، ورودی نامعتبر و خطای مدل بررسی می‌شوند."
 category: "اتوماسیون و مهندسی هوش مصنوعی"
 datePublished: 2026-12-02
-dateModified: 2026-12-02
+dateModified: 2026-12-04
 keywords:
   - "آموزش n8n"
   - "گردش‌کار هوش مصنوعی"
@@ -45,11 +45,11 @@ sources:
 
 ## ۱. فایل‌های تمرین را دریافت کنید
 
-چهار فایل را در یک پوشه ذخیره کنید:
+[بسته کامل ZIP](/downloads/n8n-ai-workflow/n8n-ai-workflow.zip) را دریافت و در یک پوشه استخراج کنید. همچنین می‌توانید فایل‌ها را جداگانه از لینک‌های زیر یا [پوشه سورس GitHub](https://github.com/ahmadrastibarzoki/personal-website/tree/main/public/downloads/n8n-ai-workflow) دریافت کنید. بسته در زمان Build از همان چهار فایل آزمون یکپارچگی ساخته می‌شود.
 
 - [فایل Workflow برای Import در n8n](/downloads/n8n-ai-workflow/workflow.json)
-- [فایل Python شبیه‌ساز سرویس مدل](/downloads/n8n-ai-workflow/mock_model.py)
-- [فایل آزمون‌های خودکار HTTP](/downloads/n8n-ai-workflow/acceptance.py)
+- [فایل Python شبیه‌ساز سرویس مدل](https://github.com/ahmadrastibarzoki/personal-website/blob/main/public/downloads/n8n-ai-workflow/mock_model.py)
+- [فایل آزمون‌های خودکار HTTP](https://github.com/ahmadrastibarzoki/personal-website/blob/main/public/downloads/n8n-ai-workflow/acceptance.py)
 - [راهنمای راه‌اندازی و محدودیت‌ها](/downloads/n8n-ai-workflow/README.txt)
 
 پیش‌نیاز اجرای نمونه، n8n محلی و Python 3 است. برای شبیه‌ساز به API Key یا حساب سرویس پولی نیاز ندارید. این Webhook احراز هویت ندارد و صرفاً برای محیط محلی آزمایشی طراحی شده است؛ آن را در اینترنت عمومی منتشر نکنید.
