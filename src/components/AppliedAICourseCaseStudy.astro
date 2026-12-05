@@ -4,7 +4,7 @@ interface Props { lang: 'en' | 'fa' }
 const { lang } = Astro.props;
 const fa = lang === 'fa';
 const prefix = fa ? '/fa' : '';
-const path = prefix + '/projects/applied-ai-masterclass';
+const path = prefix + '/projects/applied-ai-masterclass/';
 const official = 'https://www.pellebepelle.com/landing/';
 const samples = 'https://github.com/ahmadrastibarzoki/applied-ai-masterclass';
 const title = fa ? 'دوره هوش مصنوعی کاربردی پله به پله | احمد راستی برزکی' : 'Applied AI Course for Pelle be Pelle | Ahmad Rasti Barzoki';
@@ -28,10 +28,10 @@ const schema = [{
   name: title,
   description,
   inLanguage: lang,
-  mainEntity: { '@id': 'https://ahmadrastibarzoki.ir/projects/applied-ai-masterclass#course' }
+  mainEntity: { '@id': 'https://ahmadrastibarzoki.ir/projects/applied-ai-masterclass/#course' }
 },{
   '@type': 'Course',
-  '@id': 'https://ahmadrastibarzoki.ir/projects/applied-ai-masterclass#course',
+  '@id': 'https://ahmadrastibarzoki.ir/projects/applied-ai-masterclass/#course',
   name: courseName,
   description,
   inLanguage: 'fa',
@@ -41,8 +41,8 @@ const schema = [{
 },{
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: fa ? 'خانه' : 'Home', item: 'https://ahmadrastibarzoki.ir' + (prefix || '/') },
-    { '@type': 'ListItem', position: 2, name: fa ? 'پروژه‌ها' : 'Projects', item: 'https://ahmadrastibarzoki.ir' + prefix + '/projects' },
+    { '@type': 'ListItem', position: 1, name: fa ? 'خانه' : 'Home', item: 'https://ahmadrastibarzoki.ir' + prefix + '/' },
+    { '@type': 'ListItem', position: 2, name: fa ? 'پروژه‌ها' : 'Projects', item: 'https://ahmadrastibarzoki.ir' + prefix + '/projects/' },
     { '@type': 'ListItem', position: 3, name: courseName, item: 'https://ahmadrastibarzoki.ir' + path }
   ]
 }];
@@ -94,8 +94,8 @@ const schema = [{
       <p class="eyebrow">{fa ? 'شروع یادگیری یا همکاری' : 'Learn or collaborate'}</p>
       <h2>{fa ? 'مسیر مناسب خودتان را انتخاب کنید' : 'Choose the path that fits your needs'}</h2>
       <p>{fa ? 'برای خرید و جزئیات به‌روز دوره به سایت رسمی مجموعه بروید. برای طراحی آموزش یا کارگاه اختصاصی سازمانی، از مسیر همکاری با من استفاده کنید.' : 'Visit the provider for current course details and enrollment. For tailored team training or workshops, explore my professional services.'}</p>
-      <div class="actions"><a class="button primary" href={official} target="_blank" rel="noopener noreferrer">{fa ? 'سایت رسمی دوره و ثبت‌نام' : 'Official course & enrollment'}</a><a class="button" href={prefix + '/services#project-inquiry'}>{fa ? 'درخواست آموزش سازمانی' : 'Discuss team training'}</a></div>
-      <a href={prefix + '/projects'}>{fa ? 'بازگشت به پروژه‌ها' : 'Back to projects'}</a>
+      <div class="actions"><a class="button primary" href={official} target="_blank" rel="noopener noreferrer">{fa ? 'سایت رسمی دوره و ثبت‌نام' : 'Official course & enrollment'}</a><a class="button" href={prefix + '/services/#project-inquiry'}>{fa ? 'درخواست آموزش سازمانی' : 'Discuss team training'}</a></div>
+      <a href={prefix + '/projects/'}>{fa ? 'بازگشت به پروژه‌ها' : 'Back to projects'}</a>
     </div>
   </div></section>
 </BaseLayout>

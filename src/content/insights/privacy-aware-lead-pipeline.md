@@ -148,6 +148,6 @@ For a small system, clarity is a feature.
 
 ## Related
 
-- [Work with me](/services)
+- [Work with me](/services/)
 - [Public GitHub repository](https://github.com/ahmadrastibarzoki/personal-website)
-- [Privacy notice](/privacy)
+- [Privacy notice](/privacy/)

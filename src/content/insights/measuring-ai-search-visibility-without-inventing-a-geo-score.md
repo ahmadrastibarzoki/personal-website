@@ -39,7 +39,7 @@ A page can be indexed without appearing in an AI-generated answer. An answer can
 
 Generative Engine Optimization (GEO) is an evolving industry term for making content discoverable and useful in generative search experiences. I would not use a single unexplained number to represent its performance across platforms. Instead, I would ask: **Which engine surfaced which page, under what conditions, and what measurable outcome followed?**
 
-This article is a measurement-focused companion to [SEO and GEO for AI Search: Technical Foundations and Measurement](/insights/seo-geo-ai-search-foundations). All numerical examples below are synthetic. No client data, real campaign performance or universal GEO ranking is presented.
+This article is a measurement-focused companion to [SEO and GEO for AI Search: Technical Foundations and Measurement](/insights/seo-geo-ai-search-foundations/). All numerical examples below are synthetic. No client data, real campaign performance or universal GEO ranking is presented.
 
 <img src="/images/ai-search-visibility-evidence.svg" alt="Conceptual framework: eligibility, visibility, visits and outcomes are distinct evidence layers" width="1600" height="900">
 
@@ -186,4 +186,4 @@ A credible GEO report should be understandable without a proprietary score. Show
 
 That is a more useful foundation for deciding what to improve next than a precise-looking number with an unclear meaning.
 
-**Related reading:** [SEO and GEO foundations](/insights/seo-geo-ai-search-foundations) · [Practical data validation for AI-ready pipelines](/insights/practical-data-validation-ai-ready-pipelines)
+**Related reading:** [SEO and GEO foundations](/insights/seo-geo-ai-search-foundations/) · [Practical data validation for AI-ready pipelines](/insights/practical-data-validation-ai-ready-pipelines/)

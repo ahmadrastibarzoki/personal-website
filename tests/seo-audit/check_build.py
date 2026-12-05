@@ -1,7 +1,8 @@
 """Read-only validation of built HTML, PNG headers and ZIP payload."""
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
+import xml.etree.ElementTree as ET
 import json
 import struct
 import unittest
@@ -16,15 +17,60 @@ class Page(HTMLParser):
         super().__init__()
         self.meta = {}
         self.links = []
+        self.link_tags = []
         self.feed(path.read_text(encoding="utf-8"))
     def handle_starttag(self, tag, attrs):
         d = dict(attrs)
         if tag == "meta":
             self.meta[d.get("property", d.get("name"))] = d.get("content")
+        if tag == "link":
+            self.link_tags.append(d)
         if tag == "a":
             self.links.append(d.get("href", ""))
 
 class BuildChecks(unittest.TestCase):
+    def test_canonical_contract(self):
+        origin = "https://ahmadrastibarzoki.ir"
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9", "x": "http://www.w3.org/1999/xhtml"}
+        sitemap = ET.parse(ROOT / "sitemap.xml")
+        records = sitemap.findall("s:url", ns)
+        locations = {r.findtext("s:loc", namespaces=ns) for r in records}
+        self.assertEqual(len(locations), len(records))
+        for record in records:
+            loc = record.findtext("s:loc", namespaces=ns)
+            self.assertTrue(loc.startswith(origin + "/") and loc.endswith("/"), loc)
+            path = ROOT / urlparse(loc).path.lstrip("/") / "index.html"
+            self.assertTrue(path.is_file(), loc)
+            page = Page(path)
+            canonical = [l.get("href") for l in page.link_tags if l.get("rel") == "canonical"]
+            self.assertEqual(canonical, [loc], loc)
+            self.assertEqual(page.meta.get("og:url"), loc, loc)
+            html_alts = {l["hreflang"]: l["href"] for l in page.link_tags if l.get("rel") == "alternate" and "hreflang" in l}
+            xml_alts = {l.get("hreflang"): l.get("href") for l in record.findall("x:link", ns)}
+            self.assertEqual(html_alts, xml_alts, loc)
+            for alt in html_alts.values():
+                self.assertIn(alt, locations)
+            self.assertNotIn("noindex", (page.meta.get("robots") or "").lower())
+        for file in ROOT.rglob("index.html"):
+            page = Page(file)
+            relative = file.parent.relative_to(ROOT).as_posix()
+            expected = origin + ("/" if relative == "." else "/" + relative + "/")
+            self.assertEqual([l.get("href") for l in page.link_tags if l.get("rel") == "canonical"], [expected], str(file))
+            for href in page.links:
+                target = urlparse(urljoin(expected, href))
+                if target.netloc != urlparse(origin).netloc:
+                    continue
+                route = target.path.rstrip("/")
+                if (ROOT / route.lstrip("/") / "index.html").is_file():
+                    self.assertTrue(target.path.endswith("/"), f"{file}: {href}")
+        for prefix in ("", "fa/"):
+            feed = ET.parse(ROOT / prefix / "rss.xml")
+            self.assertEqual(feed.findtext("channel/link"), origin + "/" + prefix + "insights/")
+            for item in feed.findall("channel/item"):
+                link, guid = item.findtext("link"), item.findtext("guid")
+                self.assertIn(link, locations)
+                self.assertTrue(link.endswith("/"))
+                self.assertEqual(guid, link.rstrip("/"), "RSS GUID must retain its pre-migration value")
     def test_identity(self):
         for file in ROOT.rglob("*.html"):
             text = file.read_text(encoding="utf-8")

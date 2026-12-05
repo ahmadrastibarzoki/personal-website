@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { pageUrl } from '../utils/page-url';
 import { getPublishedInsights, getPublishedPersianInsights, insightModifiedDate } from '../utils/insights';
 export const prerender = true;
 
@@ -21,7 +22,7 @@ export const GET: APIRoute=async({site})=>{
   const out:string[]=[];
 
   for(const [ep,fp] of staticPairs){
-    const en=new URL(ep,site).href, fa=new URL(fp,site).href, links=alts(en,fa);
+    const en=pageUrl(ep,site).href, fa=pageUrl(fp,site).href, links=alts(en,fa);
     out.push(`  <url><loc>${esc(en)}</loc>${links}</url>`);
     out.push(`  <url><loc>${esc(fa)}</loc>${links}</url>`);
   }
@@ -29,14 +30,14 @@ export const GET: APIRoute=async({site})=>{
   for(const slug of new Set([...em.keys(),...fm.keys()])){
     const e=em.get(slug), f=fm.get(slug);
     if(e&&f){
-      const en=new URL(`/insights/${slug}`,site).href, fa=new URL(`/fa/insights/${slug}`,site).href, links=alts(en,fa);
+      const en=pageUrl(`/insights/${slug}`,site).href, fa=pageUrl(`/fa/insights/${slug}`,site).href, links=alts(en,fa);
       out.push(`  <url><loc>${esc(en)}</loc><lastmod>${insightModifiedDate(e).toISOString().slice(0,10)}</lastmod>${links}</url>`);
       out.push(`  <url><loc>${esc(fa)}</loc><lastmod>${insightModifiedDate(f).toISOString().slice(0,10)}</lastmod>${links}</url>`);
     } else if(e){
-      const en=new URL(`/insights/${slug}`,site).href;
+      const en=pageUrl(`/insights/${slug}`,site).href;
       out.push(`  <url><loc>${esc(en)}</loc><lastmod>${insightModifiedDate(e).toISOString().slice(0,10)}</lastmod></url>`);
     } else if(f){
-      const fa=new URL(`/fa/insights/${slug}`,site).href;
+      const fa=pageUrl(`/fa/insights/${slug}`,site).href;
       out.push(`  <url><loc>${esc(fa)}</loc><lastmod>${insightModifiedDate(f).toISOString().slice(0,10)}</lastmod></url>`);
     }
   }

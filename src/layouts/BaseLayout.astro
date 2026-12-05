@@ -1,5 +1,6 @@
 ---
 import PersianFonts from '../components/PersianFonts.astro';
+import { pagePath, pageUrl } from '../utils/page-url';
 import '../styles/global.css';
 
 interface Props {
@@ -32,28 +33,28 @@ const {
   alternatePath
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const canonicalURL = pageUrl(Astro.url.pathname, Astro.site);
 // SVG diagrams stay in articles; share cards use a prerendered raster version.
 const shareImage = /^\/images\/[a-z0-9-]+\.svg$/.test(image)
   ? image.replace('/images/', '/og/').replace(/\.svg$/, '.png')
   : image;
 const socialImageURL = new URL(shareImage, Astro.site);
 const isFa = lang === 'fa';
-const currentPath = Astro.url.pathname;
+const currentPath = pagePath(Astro.url.pathname);
 const autoAlt = isFa
-  ? (currentPath === '/fa'
+  ? (currentPath === '/fa/'
       ? '/'
       : currentPath.startsWith('/fa/')
         ? currentPath.slice(3)
         : '/')
-  : (currentPath === '/' ? '/fa' : `/fa${currentPath}`);
+  : (currentPath === '/' ? '/fa/' : `/fa${currentPath}`);
 const resolvedAlt = alternatePath === undefined ? autoAlt : alternatePath;
-const alternateURL = resolvedAlt === null ? null : new URL(resolvedAlt, Astro.site);
+const alternateURL = resolvedAlt === null ? null : pageUrl(resolvedAlt, Astro.site);
 const englishURL = isFa ? alternateURL : canonicalURL;
 const persianURL = isFa ? canonicalURL : alternateURL;
 const navItems = isFa
- ? [['درباره من','/fa/about'],['پژوهش','/fa/research'],['پروژه‌ها','/fa/projects'],['همکاری با من','/fa/services'],['مقالات علمی','/fa/publications'],['یادداشت‌ها','/fa/insights'],['رزومه','/fa/cv'],['تماس','/fa/contact']]
- : [['About','/about'],['Research','/research'],['Projects','/projects'],['Work with me','/services'],['Publications','/publications'],['Insights','/insights'],['CV','/cv'],['Contact','/contact']];
+ ? [['درباره من','/fa/about/'],['پژوهش','/fa/research/'],['پروژه‌ها','/fa/projects/'],['همکاری با من','/fa/services/'],['مقالات علمی','/fa/publications/'],['یادداشت‌ها','/fa/insights/'],['رزومه','/fa/cv/'],['تماس','/fa/contact/']]
+ : [['About','/about/'],['Research','/research/'],['Projects','/projects/'],['Work with me','/services/'],['Publications','/publications/'],['Insights','/insights/'],['CV','/cv/'],['Contact','/contact/']];
 
 const personSchema = {
   '@type': 'Person',
@@ -75,7 +76,7 @@ const personSchema = {
     value: '0009-0002-7820-1497',
     url: 'https://orcid.org/0009-0002-7820-1497'
   },
-  url: 'https://ahmadrastibarzoki.ir',
+  url: 'https://ahmadrastibarzoki.ir/',
   image: 'https://ahmadrastibarzoki.ir/images/about-portrait.png',
   email: 'mailto:ahmadrasti11@gmail.com',
   telephone: '+989136564211',
@@ -193,7 +194,7 @@ const structuredData = {
     <meta property="og:image:alt" content={imageAlt} />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
-    {ogType === 'article' && <meta property="article:author" content="https://ahmadrastibarzoki.ir/about" />}
+    {ogType === 'article' && <meta property="article:author" content="https://ahmadrastibarzoki.ir/about/" />}
     {articleSection && <meta property="article:section" content={articleSection} />}
     {articleTags.map((tag) => <meta property="article:tag" content={tag} />)}
 
@@ -216,11 +217,11 @@ const structuredData = {
   <body>
     <header class="site-header">
       <div class="container nav-wrap">
-        <a class="brand" href={lang === 'fa' ? '/fa' : '/'} aria-label={lang === 'fa' ? 'صفحه اصلی احمد راستی برزکی' : 'Ahmad Rasti Barzoki home'}>
+        <a class="brand" href={lang === 'fa' ? '/fa/' : '/'} aria-label={lang === 'fa' ? 'صفحه اصلی احمد راستی برزکی' : 'Ahmad Rasti Barzoki home'}>
           <img src="/brand/arb-logo-96.webp" alt="" width="44" height="44" />
         </a>
         <nav class="desktop-nav" aria-label={isFa ? 'ناوبری اصلی' : 'Primary navigation'}>
-          <a href={isFa ? '/fa' : '/'} aria-current={currentPath === (isFa ? '/fa' : '/') ? 'page' : undefined}>{isFa ? 'خانه' : 'Home'}</a>
+          <a href={isFa ? '/fa/' : '/'} aria-current={currentPath === (isFa ? '/fa/' : '/') ? 'page' : undefined}>{isFa ? 'خانه' : 'Home'}</a>
           {navItems.map(([label, href]) => <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>)}
         </nav>
         <div class="header-actions">
@@ -265,8 +266,8 @@ const structuredData = {
 
         <nav class="mobile-drawer-nav" aria-label={isFa ? 'ناوبری موبایل' : 'Mobile navigation'}>
           <a
-            href={isFa ? '/fa' : '/'}
-            aria-current={currentPath === (isFa ? '/fa' : '/') ? 'page' : undefined}
+            href={isFa ? '/fa/' : '/'}
+            aria-current={currentPath === (isFa ? '/fa/' : '/') ? 'page' : undefined}
           >
             {isFa ? 'خانه' : 'Home'}
           </a>
@@ -301,9 +302,9 @@ const structuredData = {
         <div class="footer-links">
           <a href="https://github.com/ahmadrastibarzoki" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://www.linkedin.com/in/ahmad-rasti-barzoki/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href={isFa?'/fa/cv':'/cv'}>{isFa?'رزومه':'CV'}</a>
-          <a href={isFa?'/fa/contact':'/contact'}>{isFa?'تماس':'Contact'}</a>
-          <a href={isFa?'/fa/privacy':'/privacy'}>{isFa?'حریم خصوصی':'Privacy'}</a>
+          <a href={isFa?'/fa/cv/':'/cv/'}>{isFa?'رزومه':'CV'}</a>
+          <a href={isFa?'/fa/contact/':'/contact/'}>{isFa?'تماس':'Contact'}</a>
+          <a href={isFa?'/fa/privacy/':'/privacy/'}>{isFa?'حریم خصوصی':'Privacy'}</a>
           <button class="footer-consent-button" id="cookie-settings" type="button">{isFa?'تنظیمات کوکی':'Cookie settings'}</button>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { pageUrl } from '../utils/page-url';
 import { getPublishedInsights, insightModifiedDate } from '../utils/insights';
 
 export const prerender = true;
@@ -17,16 +18,17 @@ export const GET: APIRoute = async ({ site }) => {
   }
 
   const posts = await getPublishedInsights();
-  const channelURL = new URL('/insights', site).href;
+  const channelURL = pageUrl('/insights', site).href;
   const latest = posts[0] ? insightModifiedDate(posts[0]) : new Date('2026-09-27T00:00:00Z');
 
   const items = posts.slice(0, 50).map((post) => {
-    const url = new URL(`/insights/${post.id}`, site).href;
+    const legacyGuid = new URL(`/insights/${post.id}`, site).href;
+    const url = pageUrl(`/insights/${post.id}`, site).href;
 
     return `    <item>
       <title>${escapeXml(post.data.title)}</title>
       <link>${escapeXml(url)}</link>
-      <guid isPermaLink="true">${escapeXml(url)}</guid>
+      <guid isPermaLink="true">${escapeXml(legacyGuid)}</guid>
       <pubDate>${post.data.datePublished.toUTCString()}</pubDate>
       <description>${escapeXml(post.data.description)}</description>
     </item>`;

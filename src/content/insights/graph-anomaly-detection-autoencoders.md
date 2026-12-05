@@ -87,5 +87,5 @@ A GNN is justified when relationships contain information that cannot be represe
 
 ## Related
 
-- [Research interests](/research)
-- [Public projects](/projects)
+- [Research interests](/research/)
+- [Public projects](/projects/)

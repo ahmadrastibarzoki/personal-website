@@ -137,13 +137,13 @@ const timelineOptions = isFa
             <>
               موافقم اطلاعاتی که در این فرم وارد می‌کنم برای بررسی درخواست و تماس با من استفاده شود.
               {' '}
-              <a class="inline-link" href="/fa/privacy">حریم خصوصی</a>
+              <a class="inline-link" href="/fa/privacy/">حریم خصوصی</a>
             </>
           ) : (
             <>
               I agree that the information I submit may be used to review my inquiry and contact me about it.
               {' '}
-              <a class="inline-link" href="/privacy">Privacy notice</a>
+              <a class="inline-link" href="/privacy/">Privacy notice</a>
             </>
           )}
         </span>
@@ -159,7 +159,7 @@ const timelineOptions = isFa
 
       <div class="lead-form-actions">
         <button class="button primary" type="submit" data-submit-button>{isFa ? 'ارسال درخواست همکاری' : 'Send collaboration inquiry'}</button>
-        <a class="button" href={isFa ? '/fa/contact' : '/contact'}>{isFa ? 'راه‌های تماس مستقیم' : 'Direct contact options'}</a>
+        <a class="button" href={isFa ? '/fa/contact/' : '/contact/'}>{isFa ? 'راه‌های تماس مستقیم' : 'Direct contact options'}</a>
       </div>
 
       <p class="lead-form-status" data-form-status role="status" aria-live="polite"></p>

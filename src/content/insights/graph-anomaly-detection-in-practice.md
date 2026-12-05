@@ -138,7 +138,7 @@ For a new graph anomaly study, I would document the following **before** looking
 7. Repeat with appropriate seeds or time windows; report variability instead of a single lucky run.
 8. Monitor drift, latency, data-quality failures and confirmed outcomes after any deployment.
 
-For additional practical context, see my [research overview on graph machine learning](/research), [selected projects](/projects), and the [data validation guide for AI-ready pipelines](/insights/practical-data-validation-ai-ready-pipelines). Input quality checks and honest model evaluation solve different problems; a reliable system needs both.
+For additional practical context, see my [research overview on graph machine learning](/research/), [selected projects](/projects/), and the [data validation guide for AI-ready pipelines](/insights/practical-data-validation-ai-ready-pipelines/). Input quality checks and honest model evaluation solve different problems; a reliable system needs both.
 
 ## Frequently asked questions
 

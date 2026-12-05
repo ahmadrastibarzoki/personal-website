@@ -115,10 +115,10 @@ sources:
 
 اگر قرار است خروجی تشخیص ناهنجاری برای تصمیم‌گیری استفاده شود، طراحی ارزیابی بخشی از مهندسی سیستم است، نه کاری که در پایان پژوهش انجام می‌دهیم.
 
-در مقاله قبلی درباره [Graph Autoencoder و تشخیص ناهنجاری](/fa/insights/graph-anomaly-detection-autoencoders) بخش مدل‌سازی را بررسی کرده‌ام. کد نمونه متن‌باز نیز در [مخزن Graph Anomaly Detection](https://github.com/ahmadrastibarzoki/graph-anomaly-detection) قرار دارد.
+در مقاله قبلی درباره [Graph Autoencoder و تشخیص ناهنجاری](/fa/insights/graph-anomaly-detection-autoencoders/) بخش مدل‌سازی را بررسی کرده‌ام. کد نمونه متن‌باز نیز در [مخزن Graph Anomaly Detection](https://github.com/ahmadrastibarzoki/graph-anomaly-detection) قرار دارد.
 
 ## مطالب مرتبط
 
-- [راهنمای Graph Autoencoder برای تشخیص ناهنجاری](/fa/insights/graph-anomaly-detection-autoencoders)
-- [پروژه‌های عمومی](/fa/projects)
-- [پژوهش](/fa/research)
+- [راهنمای Graph Autoencoder برای تشخیص ناهنجاری](/fa/insights/graph-anomaly-detection-autoencoders/)
+- [پروژه‌های عمومی](/fa/projects/)
+- [پژوهش](/fa/research/)

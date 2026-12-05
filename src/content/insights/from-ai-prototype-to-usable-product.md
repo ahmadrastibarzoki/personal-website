@@ -154,4 +154,4 @@ Improving an AI product often means writing less clever model-facing code and do
 
 The best next milestone is not always a new model capability. Sometimes it is the moment a person no longer needs a developer beside them to understand what the system did—or did not do.
 
-**Related:** [A deeper technical look at task approval boundaries, MCP and APIs](/insights/ai-task-management-portal-mcp-approval-gates) · [Why long-running AI projects need reliable context](/insights/chathandoffkit-persistent-ai-project-memory)
+**Related:** [A deeper technical look at task approval boundaries, MCP and APIs](/insights/ai-task-management-portal-mcp-approval-gates/) · [Why long-running AI projects need reliable context](/insights/chathandoffkit-persistent-ai-project-memory/)

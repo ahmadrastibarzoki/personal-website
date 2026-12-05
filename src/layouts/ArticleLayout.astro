@@ -1,5 +1,6 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import { pageUrl } from '../utils/page-url';
 import { getEntry, type CollectionEntry } from 'astro:content';
 import {
   estimateReadingTime,
@@ -14,13 +15,13 @@ interface Props {
 const { post } = Astro.props;
 const { data } = post;
 const persianTranslation = await getEntry('insightsFa', post.id);
-const articleAlternatePath = persianTranslation ? `/fa/insights/${post.id}` : null;
+const articleAlternatePath = persianTranslation ? `/fa/insights/${post.id}/` : null;
 
 if (!Astro.site) {
   throw new Error('Astro site URL is required for canonical and structured data.');
 }
 
-const canonical = new URL(`/insights/${post.id}`, Astro.site).href;
+const canonical = pageUrl(`/insights/${post.id}`, Astro.site).href;
 const imageURL = new URL(data.image, Astro.site).href;
 const modifiedDate = insightModifiedDate(post);
 const publishedISO = data.datePublished.toISOString();
@@ -42,10 +43,10 @@ const articleSchema = {
     '@id': new URL('/#person', Astro.site).href,
     '@type': 'Person',
     name: 'Ahmad Rasti Barzoki',
-    url: new URL('/about', Astro.site).href
+    url: new URL('/about/', Astro.site).href
   },
   isPartOf: {
-    '@id': new URL('/insights#blog', Astro.site).href
+    '@id': new URL('/insights/#blog', Astro.site).href
   },
   articleSection: data.category,
   keywords: data.keywords,
@@ -65,7 +66,7 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 2,
       name: 'Insights',
-      item: new URL('/insights', Astro.site).href
+      item: new URL('/insights/', Astro.site).href
     },
     {
       '@type': 'ListItem',
@@ -93,12 +94,12 @@ const breadcrumbSchema = {
   <article class="article-page">
     <header class="article-header">
       <div class="container article-container">
-        <a class="article-back" href="/insights">← All insights</a>
+        <a class="article-back" href="/insights/">← All insights</a>
         <p class="eyebrow">{data.category}</p>
         <h1>{data.title}</h1>
         <p class="article-deck">{data.description}</p>
         <div class="article-meta">
-          <a href="/about" rel="author">Ahmad Rasti Barzoki</a>
+          <a href="/about/" rel="author">Ahmad Rasti Barzoki</a>
           <span aria-hidden="true">·</span>
           <time datetime={publishedISO}>Published {formatInsightDate(data.datePublished)}</time>
           {wasModified && (
@@ -137,7 +138,7 @@ const breadcrumbSchema = {
       <aside class="article-author">
         <div>
           <span class="meta">Author</span>
-          <h3><a href="/about" rel="author">Ahmad Rasti Barzoki</a></h3>
+          <h3><a href="/about/" rel="author">Ahmad Rasti Barzoki</a></h3>
           <p class="author-alias">Also published as Ahmad Rasti · احمد راستی برزکی</p>
           <p>
             Technology leader, Data Scientist and AI/ML researcher working across graph machine learning,
@@ -145,9 +146,9 @@ const breadcrumbSchema = {
           </p>
         </div>
         <div class="actions">
-          <a class="button" href="/about">About</a>
-          <a class="button" href="/research">Research</a>
-          <a class="button" href="/contact">Contact</a>
+          <a class="button" href="/about/">About</a>
+          <a class="button" href="/research/">Research</a>
+          <a class="button" href="/contact/">Contact</a>
         </div>
       </aside>
     </div>

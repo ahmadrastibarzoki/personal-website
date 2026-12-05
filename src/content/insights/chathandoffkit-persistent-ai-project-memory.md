@@ -133,4 +133,4 @@ If you work on projects that span many AI conversations, I would be interested i
 
 - [ChatHandoffKit — public source, setup guide and tests](https://github.com/ahmadrastibarzoki/ChatHandoffKit)
 - [Google Drive setup and limitations](https://github.com/ahmadrastibarzoki/ChatHandoffKit/blob/main/docs/google-drive-setup.md)
-- [Other public projects](/projects)
+- [Other public projects](/projects/)

@@ -81,7 +81,7 @@ jobs:
               `Duplicate or missing card links in ${base}`);
             assert.deepEqual(
               new Set(allCardLinks),
-              new Set(slugs.map((slug) => `${base}/${slug}`)),
+              new Set(slugs.map((slug) => `${base}/${slug}/`)),
               `Archive index does not cover every published article in ${source}`
             );
             assert(!existsSync(`dist${base}/page/1/index.html`),

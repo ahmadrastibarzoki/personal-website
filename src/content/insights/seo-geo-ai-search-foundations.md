@@ -137,5 +137,5 @@ That is a more sustainable approach to AI search than promising citations or ran
 
 ## Related reading
 
-- [My engineering and research projects](/projects)
-- [More insights](/insights)
+- [My engineering and research projects](/projects/)
+- [More insights](/insights/)

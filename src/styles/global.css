@@ -6,6 +6,7 @@
   --muted: #475569;
   --line: #dbe2ea;
   --accent: #2563eb;
+  --accent-foreground: #fff;
   --accent-soft: #1d4ed8;
   --shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
   --max: 1160px;
@@ -19,6 +20,7 @@
   --muted: #cbd5e1;
   --line: #1f2937;
   --accent: #60a5fa;
+  --accent-foreground: var(--bg);
   --accent-soft: #93c5fd;
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.32);
 }
@@ -184,7 +186,7 @@ h3, h2:where(.standalone-heading) { font-size: 1.24rem; }
 .button.primary {
   border-color: var(--accent);
   background: var(--accent);
-  color: white;
+  color: var(--accent-foreground);
 }
 .button.on-dark:not(.primary) {
   background: rgba(255,255,255,.08);
@@ -785,10 +787,6 @@ h3, h2:where(.standalone-heading) { font-size: 1.24rem; }
   flex-shrink: 0;
   gap: .65rem;
   flex-wrap: wrap;
-}
-
-:root[data-theme='dark'] .consent-actions .button.primary {
-  color: var(--bg);
 }
 
 @media (max-width: 760px) {
@@ -3821,7 +3819,7 @@ html[dir='rtl'] .lead-form-intro h2 {
 .insights-page-number.is-current {
   border-color: var(--accent);
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-foreground);
   pointer-events: none;
 }
 

@@ -67,9 +67,9 @@ const websiteSchema = {
         </p>
 
         <div class="en-home-actions">
-          <a class="button primary" href="/projects">View projects</a>
-          <a class="button" href="/research">Research profile</a>
-          <a class="button subtle" href="/cv">View CV</a>
+          <a class="button primary" href="/projects/">View projects</a>
+          <a class="button" href="/research/">Research profile</a>
+          <a class="button subtle" href="/cv/">View CV</a>
         </div>
 
         <div class="en-credibility-strip" aria-label="Professional highlights">
@@ -198,7 +198,7 @@ const websiteSchema = {
 
       <div class="grid">
         {latestInsights.map((post) => (
-          <a class="card insight-home-card" href={`/insights/${post.id}`}>
+          <a class="card insight-home-card" href={`/insights/${post.id}/`}>
             <span class="tag">{post.data.category}</span>
             <h3>{post.data.title}</h3>
             <p>{post.data.description}</p>
@@ -207,7 +207,7 @@ const websiteSchema = {
       </div>
 
       <div class="actions">
-        <a class="button" href="/insights">View all insights</a>
+        <a class="button" href="/insights/">View all insights</a>
       </div>
     </div>
   </section>

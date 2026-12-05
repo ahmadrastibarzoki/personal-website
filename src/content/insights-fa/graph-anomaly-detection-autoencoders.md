@@ -49,5 +49,5 @@ Graph Attention Network اجازه می‌دهد همسایه‌های مختل�
 
 ## مطالب مرتبط
 
-- [حوزه‌های پژوهشی](/fa/research)
-- [پروژه‌ها](/fa/projects)
+- [حوزه‌های پژوهشی](/fa/research/)
+- [پروژه‌ها](/fa/projects/)

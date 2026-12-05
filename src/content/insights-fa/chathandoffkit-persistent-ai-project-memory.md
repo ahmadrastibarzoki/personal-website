@@ -129,4 +129,4 @@ ChatHandoffKit می‌تواند فایل‌های مدیریت‌شده را ب
 
 - [مخزن عمومی ChatHandoffKit در GitHub](https://github.com/ahmadrastibarzoki/ChatHandoffKit)
 - [راهنمای اتصال آزمایشی Google Drive](https://github.com/ahmadrastibarzoki/ChatHandoffKit/blob/main/docs/google-drive-setup.md)
-- [سایر پروژه‌های عمومی من](/fa/projects)
+- [سایر پروژه‌های عمومی من](/fa/projects/)

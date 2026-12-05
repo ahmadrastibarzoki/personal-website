@@ -131,6 +131,6 @@ Connecting a model to tools is a starting point. Building software people can tr
 
 ## Related
 
-- [Projects](/projects)
-- [Research](/research)
+- [Projects](/projects/)
+- [Research](/research/)
 - [Open-source ChatHandoffKit](https://github.com/ahmadrastibarzoki/ChatHandoffKit)
