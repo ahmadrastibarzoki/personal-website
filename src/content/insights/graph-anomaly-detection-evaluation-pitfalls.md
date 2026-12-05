@@ -1,10 +1,10 @@
 ---
-title: "Graph Anomaly Detection: Evaluation Pitfalls in Unsupervised Settings"
-description: "A practical research guide to reliable unsupervised graph anomaly detection evaluation: label leakage, transductive splits, imbalanced metrics, contamination and fair baselines."
+title: "Evaluating Unsupervised Graph Anomaly Detection: Leakage and Pitfalls"
+description: "Audit unsupervised graph anomaly detection with time-aware splits, leakage checks, contamination controls, rare-event metrics and fair baselines."
 summary: "An impressive anomaly-detection score is not enough. The evaluation protocol must make information access, anomaly labels, preprocessing, comparisons and operational ranking explicit—especially when the data is a graph."
 category: "Graph Machine Learning"
 datePublished: 2026-10-14
-dateModified: 2026-10-14
+dateModified: 2026-12-05
 keywords:
   - "graph anomaly detection"
   - "unsupervised learning"
@@ -33,6 +33,8 @@ A graph anomaly detector might identify a strange connection, an unexpected grou
 In my work on graph representation learning and unsupervised anomaly detection, I have found that model architecture attracts attention quickly. The evaluation protocol often deserves at least as much scrutiny.
 
 This article focuses on a practical question: **How do we know that an apparent improvement in graph anomaly detection is real?**
+
+**Short answer:** A credible result requires an explicit anomaly definition, an information-access boundary, test labels held out of model selection, and metrics appropriate to the detection task. This guide audits research claims; for encoder and score design, see the [graph autoencoder pipeline](/insights/graph-anomaly-detection-autoencoders/).
 
 ## First, define what is being detected
 
@@ -166,6 +168,8 @@ In my view, **a modest model with a transparent evaluation can be more useful th
 If we want graph anomaly detection systems people can trust, evaluation design is part of the engineering—not a final step after modeling.
 
 ## Related reading
+
+- [Operational graph anomaly detection: temporal splits, alert budgets and drift](/insights/graph-anomaly-detection-in-practice/)
 
 - [Graph Anomaly Detection with Graph Autoencoders](/insights/graph-anomaly-detection-autoencoders/)
 - [Selected public projects](/projects/)

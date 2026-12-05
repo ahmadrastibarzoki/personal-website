@@ -1,10 +1,10 @@
 ---
-title: "Graph Anomaly Detection with Graph Autoencoders: A Practical Research Guide"
-description: "A practical guide to graph anomaly detection with graph autoencoders, attention-based encoders, anomaly scoring, evaluation pitfalls and structure-aware regularization."
-summary: "Graph anomaly detection works best when the model represents both node information and relational structure. Graph autoencoders provide a useful unsupervised foundation, but anomaly scoring, evaluation protocol and structural assumptions matter as much as encoder architecture."
+title: "Graph Autoencoders for Anomaly Detection: Pipeline and Anomaly Scores"
+description: "Build a graph-autoencoder pipeline for anomaly detection. Compare node and structure reconstruction, attention-based encoders and anomaly scores."
+summary: "A graph autoencoder learns node embeddings and reconstructs attributes, structure, or both. This guide explains decoder choices, reconstruction-based scores and how score weighting can change the anomaly ranking."
 category: "Graph Machine Learning"
 datePublished: 2026-09-27
-dateModified: 2026-09-27
+dateModified: 2026-12-05
 keywords:
   - "graph anomaly detection"
   - "graph autoencoder"
@@ -20,7 +20,11 @@ sources:
     url: "https://arxiv.org/abs/1611.07308"
   - title: "Graph Attention Networks"
     url: "https://arxiv.org/abs/1710.10903"
+  - title: "Ding et al. (2019) — Deep Anomaly Detection on Attributed Networks"
+    url: "https://doi.org/10.1137/1.9781611975673.67"
 ---
+
+A **graph autoencoder (GAE)** learns node embeddings from attributes and relationships, then uses reconstruction discrepancies as candidate anomaly signals. This guide focuses on building the model and scoring pipeline, not claiming that one architecture is universally superior.
 
 ## Why graph anomalies are different
 
@@ -59,15 +63,32 @@ The anomaly score is where a representation-learning model becomes an anomaly de
 
 I prefer to keep these components observable during experimentation rather than immediately compressing them into a single opaque score. That makes it easier to answer an important question: *why is this node considered anomalous?*
 
+### Worked example: how score weights change the ranking
+
+[Deep Anomaly Detection on Attributed Networks (DOMINANT)](https://doi.org/10.1137/1.9781611975673.67) is an example of a reconstruction-based approach that uses both attributes and structure. The following teaching formula illustrates a design choice; it is not a reproduction of that algorithm.
+
+Let `e_attr` and `e_struct` denote per-node attribute and structure reconstruction errors. After scaling both using permitted reference data, one possible score is `s = α × e_attr + (1 − α) × e_struct`, with α between zero and one.
+
+| Synthetic node | Attribute error | Structure error | Score, α = 0.6 | Score, α = 0.2 |
+| --- | ---: | ---: | ---: | ---: |
+| A | 0.8 | 0.2 | 0.56 | 0.32 |
+| B | 0.4 | 0.7 | 0.52 | 0.64 |
+
+A ranks higher with α = 0.6; B ranks higher with α = 0.2. The weighting is therefore part of the detector definition. Fit scaling and select weights using only information allowed by the training/validation protocol, then freeze them before final testing. For large graphs, document how structure errors are computed, including negative-edge sampling and per-node aggregation rather than assuming a dense adjacency reconstruction is affordable.
+
+**All numbers are synthetic. No model was trained for this example, and the scores are not event probabilities.**
+
 ## Evaluation pitfalls that can invalidate results
 
 Graph anomaly detection is unusually easy to evaluate badly. Several issues deserve explicit checks:
 
 - **Severe class imbalance:** accuracy is usually uninformative; ranking metrics such as ROC-AUC and especially PR-AUC are more useful.
-- **Threshold leakage:** selecting a threshold using test labels turns an unsupervised experiment into a partially supervised one.
-- **Graph leakage:** in transductive settings, test nodes can influence message passing even when their labels are hidden.
+- **Threshold leakage:** selecting a threshold using test labels invalidates an independent final evaluation, even if the encoder was trained without labels.
+- **Graph leakage:** using unlabeled test-node structure can be legitimate in a declared transductive protocol; accessing prohibited features, labels or future edges is not.
 - **Contamination:** anomalies used during representation learning may change what the model considers normal.
 - **Single-dataset conclusions:** graph structure varies dramatically across domains, so one benchmark rarely supports a broad claim.
+
+For the full information-boundary and metric audit, see [evaluation pitfalls in unsupervised graph anomaly detection](/insights/graph-anomaly-detection-evaluation-pitfalls/).
 
 ## A practical checklist
 
@@ -86,6 +107,8 @@ When I build or review a graph anomaly-detection experiment, I want the followin
 A GNN is justified when relationships contain information that cannot be represented adequately as independent features. If the edges are noisy, arbitrary or only weakly related to the target behavior, a graph model can add complexity without adding signal. A strong workflow therefore compares graph-aware methods with non-graph baselines and treats the graph itself as a hypothesis to test.
 
 ## Related
+
+- [Operational graph anomaly detection: time-aware splits, alert budgets and drift](/insights/graph-anomaly-detection-in-practice/)
 
 - [Research interests](/research/)
 - [Public projects](/projects/)
