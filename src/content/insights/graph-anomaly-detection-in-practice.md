@@ -4,7 +4,7 @@ description: "A practical guide to leakage-safe graph anomaly detection: time-aw
 summary: "A high anomaly-detection score means little if the graph reveals the future, the test set shaped model decisions, or rare alerts are evaluated without operational context. This guide gives a leakage-aware protocol, an explicit synthetic Precision@K calculation and a drift-monitoring checklist."
 category: "Graph Machine Learning & Research"
 datePublished: 2026-11-14
-dateModified: 2026-11-14
+dateModified: 2026-12-05
 keywords:
   - "Graph Anomaly Detection"
   - "Graph Neural Networks"
@@ -37,6 +37,8 @@ Graph anomaly detection assigns a suspiciousness score to an entity or relations
 This is an **evidence-led methodological guide**, not a new model benchmark or a report on a deployed fraud-detection system. The numbers below are a clearly labeled fictional example. I have not trained a model or measured production outcomes for this article.
 
 <img src="/images/graph-anomaly-evaluation-splits-drift.svg" alt="Conceptual graph anomaly detection workflow: chronological data splits, rare-event evaluation and drift checks" width="1600" height="900">
+
+For encoder and reconstruction-score design, see the [graph autoencoder pipeline](/insights/graph-anomaly-detection-autoencoders/). For research benchmark validity and information boundaries, see the [unsupervised evaluation guide](/insights/graph-anomaly-detection-evaluation-pitfalls/). This article focuses on time-aware decisions, alert budgets and post-deployment monitoring.
 
 ## 1. Define the prediction target before choosing a GNN
 
