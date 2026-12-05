@@ -36,7 +36,7 @@ Graph anomaly detection assigns a suspiciousness score to an entity or relations
 
 This is an **evidence-led methodological guide**, not a new model benchmark or a report on a deployed fraud-detection system. The numbers below are a clearly labeled fictional example. I have not trained a model or measured production outcomes for this article.
 
-![Conceptual graph anomaly detection workflow: chronological data splits, rare-event evaluation and drift checks](/images/graph-anomaly-evaluation-splits-drift.svg)
+<img src="/images/graph-anomaly-evaluation-splits-drift.svg" alt="Conceptual graph anomaly detection workflow: chronological data splits, rare-event evaluation and drift checks" width="1600" height="900">
 
 ## 1. Define the prediction target before choosing a GNN
 

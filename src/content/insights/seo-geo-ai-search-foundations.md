@@ -36,7 +36,7 @@ For website owners, that creates a practical question: **How can content remain 
 
 The answer is not simply to add more keywords, publish hundreds of generic articles or create special files for AI crawlers. It starts with accessible pages, useful content and reliable ways to measure outcomes.
 
-![Conceptual model of a web page being discoverable in both standard search and AI-generated answers](/images/seo-geo-ai-search-foundations.svg)
+<img src="/images/seo-geo-ai-search-foundations.svg" alt="Conceptual model of a web page being discoverable in both standard search and AI-generated answers" width="1600" height="900">
 
 ## SEO and GEO: What is the difference?
 

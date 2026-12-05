@@ -39,7 +39,7 @@ Operational monitoring asks, **“Did the job run?”** Data validation asks a d
 
 This article is a practical, reproducible tutorial, **not a claim about a production system or internal business results**. All records, names, amounts and timestamps are fictional.
 
-![Synthetic data passes freshness, uniqueness and reconciliation gates before use](/images/ai-ready-data-validation-gates.svg)
+<img src="/images/ai-ready-data-validation-gates.svg" alt="Synthetic data passes freshness, uniqueness and reconciliation gates before use" width="1440" height="810">
 
 We will implement three gates—freshness, duplicates and reconciliation—and define the downstream behavior when one fails.
 

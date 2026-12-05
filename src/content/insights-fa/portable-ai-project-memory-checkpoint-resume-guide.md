@@ -43,7 +43,7 @@ sources:
 
 این مقاله ادامه عملی نوشته قبلی من درباره [چرایی ساخت ChatHandoffKit](/fa/insights/chathandoffkit-persistent-ai-project-memory) است. این بار به‌جای معرفی دوباره ابزار، با یک مثال کاملاً ساختگی نشان می‌دهم چطور می‌توانیم از **Checkpoint** و **Resume** برای ادامه پروژه استفاده کنیم.
 
-![مسیر مفهومی ثبت وضعیت بررسی‌شده، ذخیره در Markdown، نگهداری تاریخچه و انتقال زمینه به چت بعدی](/images/portable-ai-project-memory-workflow.svg)
+<img src="/images/portable-ai-project-memory-workflow.svg" alt="مسیر مفهومی ثبت وضعیت بررسی‌شده، ذخیره در Markdown، نگهداری تاریخچه و انتقال زمینه به چت بعدی" width="1600" height="900">
 
 ### مسیر کار در یک نگاه
 

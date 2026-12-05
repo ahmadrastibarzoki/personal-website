@@ -38,7 +38,7 @@ While iterating on an AI-enabled management interface, I have been reminded that
 
 This article is a practical engineering guide, **not a claim that a particular commercial system has shipped**. The workflow and screen examples below are fictional; they contain no company tasks, internal screenshots or production credentials.
 
-![A conceptual journey from AI prototype to human review and an understandable, safer product](/images/ai-prototype-to-usable-product-ux.svg)
+<img src="/images/ai-prototype-to-usable-product-ux.svg" alt="A conceptual journey from AI prototype to human review and an understandable, safer product" width="1440" height="810">
 
 The distinction matters because an AI product combines at least three systems: the model, the application enforcing rules, and the interface through which a person understands and controls outcomes.
 

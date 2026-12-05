@@ -43,7 +43,7 @@ A better handoff is a **small set of reviewed project documents**: current state
 
 This is a practical follow-up to my earlier [introduction to ChatHandoffKit](/insights/chathandoffkit-persistent-ai-project-memory). Here the emphasis is on **how to operate a checkpoint-and-resume workflow**, not why I created the project.
 
-![Conceptual flow of reviewed checkpoints, portable Markdown, version history and a bounded handoff](/images/portable-ai-project-memory-workflow.svg)
+<img src="/images/portable-ai-project-memory-workflow.svg" alt="Conceptual flow of reviewed checkpoints, portable Markdown, version history and a bounded handoff" width="1600" height="900">
 
 ### In brief
 

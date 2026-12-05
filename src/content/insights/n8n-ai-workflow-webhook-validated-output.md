@@ -41,7 +41,7 @@ This independent example uses **n8n 2.49.8**, a local deterministic HTTP fixture
 
 The approach complements my [Applied AI course case study](/projects/applied-ai-masterclass) for Pelle be Pelle, and the [independent public course examples](https://github.com/ahmadrastibarzoki/applied-ai-masterclass). The tutorial is newly written, not a redistribution of the commercial course.
 
-![Workflow architecture and fail-closed paths](/images/n8n-ai-workflow-validation.svg)
+<img src="/images/n8n-ai-workflow-validation.svg" alt="Workflow architecture and fail-closed paths" width="1600" height="900">
 
 ## 1. Download the runnable example
 
@@ -106,7 +106,7 @@ Start the fixture from the directory containing the downloads:
 python mock_model.py
 ```
 
-It listens at 127.0.0.1:8766. In n8n, create a workflow and import workflow.json via the editor's import option. Inspect the nodes before executing. The HTTP Request URL is http://127.0.0.1:8766/v1/chat/completions. This assumes n8n runs directly on the same machine. A Docker container has its own localhost; the integration test uses isolated Linux host networking. Do not change networking on an existing production instance just to run the example.
+It listens at 127.0.0.1:8766. In n8n, create a workflow and import workflow.json via the editor's import option. Inspect the nodes before executing. The HTTP Request URL is `http://127.0.0.1:8766/v1/chat/completions`. This assumes n8n runs directly on the same machine. A Docker container has its own localhost; the integration test uses isolated Linux host networking. Do not change networking on an existing production instance just to run the example.
 
 Click **Listen for Test Event** in the Webhook node, then use a terminal (Windows PowerShell example):
 

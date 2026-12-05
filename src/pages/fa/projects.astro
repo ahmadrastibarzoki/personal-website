@@ -14,11 +14,11 @@ const projects=[
       <a class="card" href="/fa/projects/applied-ai-masterclass">
         <img class="project-image" src="/images/applied-ai-course-path.svg" width="1600" height="900" alt="نقشه دوره سه سطحی هوش مصنوعی کاربردی" loading="lazy" decoding="async" />
         <span class="tag">نمونه‌کار آموزشی · طراحی دوره · AI</span>
-        <h3>دوره هوش مصنوعی کاربردی — پله به پله</h3>
+        <h2 class="standalone-heading">دوره هوش مصنوعی کاربردی — پله به پله</h2>
         <p>طراحی و ضبط ۲۸ جلسه در سه سطح؛ از مبانی هوش مصنوعی تا کاربردهای حرفه‌ای، اتوماسیون و عامل‌های هوشمند. جزئیات دوره و لینک ثبت‌نام رسمی.</p>
       </a>
 
-      <a class="card" href="https://github.com/ahmadrastibarzoki/ChatHandoffKit" target="_blank" rel="noopener noreferrer" aria-label="مخزن متن‌باز ChatHandoffKit">
+      <a class="card" href="https://github.com/ahmadrastibarzoki/ChatHandoffKit" target="_blank" rel="noopener noreferrer">
         <div style="min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:.5rem;padding:1.5rem;border-radius:1rem;background:linear-gradient(135deg,#08182f,#102f49);color:#f8fafc" dir="ltr">
           <span style="color:#8ddcdb;font-size:.8rem;letter-spacing:.11em">OPEN SOURCE · PYTHON</span>
           <strong style="font-size:clamp(1.4rem,2.5vw,2rem);line-height:1.15">ChatHandoffKit</strong>
@@ -26,9 +26,9 @@ const projects=[
           <span style="color:#8ddcdb;font-size:.85rem">Markdown → Checkpoint → Git / Google Drive</span>
         </div>
         <span class="tag">Python · ابزار توسعه · AI Workflow</span>
-        <h3 dir="ltr">ChatHandoffKit</h3>
+        <h2 class="standalone-heading" dir="ltr">ChatHandoffKit</h2>
         <p>ابزار متن‌باز برای نگهداری و انتقال مستندات پروژه بین گفت‌وگوهای هوش مصنوعی، همراه با ثبت نسخه در Git. اتصال اختیاری Google Drive در نسخه ۰.۲ آزمایشی است و هنوز با حساب واقعی آزموده نشده است.</p>
       </a>
-    {projects.map(([tag,name,desc,img,url])=><a class="card" href={url} target="_blank" rel="noreferrer"><img class="project-image" src={img} width="838" height="474" alt={name} loading="lazy" decoding="async" /><span class="tag">{tag}</span><h3>{name}</h3><p>{desc}</p></a>)}
+    {projects.map(([tag,name,desc,img,url])=><a class="card" href={url} target="_blank" rel="noreferrer"><img class="project-image" src={img} width="838" height="474" alt={name} loading="lazy" decoding="async" /><span class="tag">{tag}</span><h2 class="standalone-heading">{name}</h2><p>{desc}</p></a>)}
   </div></section>
 </BaseLayout>

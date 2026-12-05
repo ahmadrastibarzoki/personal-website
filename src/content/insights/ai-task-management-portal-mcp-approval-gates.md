@@ -34,7 +34,7 @@ That gap between *understanding an instruction* and *safely executing it* is wha
 
 This article describes a **work in progress**, not a production launch. To avoid exposing proprietary company information, its diagrams, example task names, identifiers and workflow scenarios are **synthetic**. The implementation statuses below are based on a dated technical checkpoint, not a claim that the entire system works end to end.
 
-![Conceptual, synthetic AI task portal architecture with explicit human approval and a blocked production writer](/images/ai-task-portal-approval-gates.svg)
+<img src="/images/ai-task-portal-approval-gates.svg" alt="Conceptual, synthetic AI task portal architecture with explicit human approval and a blocked production writer" width="1600" height="900">
 
 ## Start with the workflow, not the model
 
