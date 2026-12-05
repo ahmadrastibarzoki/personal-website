@@ -4,7 +4,7 @@ description: "Build a reviewable memory for long-running AI projects with Markdo
 summary: "A practical, source-checked walkthrough for moving a long-running AI project between conversations without relying on chat history alone. Learn what belongs in a checkpoint, how to use ChatHandoffKit locally, what the files mean, and how to handle Git, Google Drive and privacy carefully."
 category: "Open Source Engineering"
 datePublished: 2026-11-23
-dateModified: 2026-11-23
+dateModified: 2026-12-05
 keywords:
   - "AI project memory"
   - "ChatHandoffKit tutorial"
@@ -172,6 +172,8 @@ The scope is intended to limit access to files associated with the application; 
 There is a key distinction between **implementation** and **acceptance testing**. ChatHandoffKit's Drive code and offline fake-API tests exist, and an OAuth diagnostic command was added. However, the repository's [live OAuth acceptance checklist](https://github.com/ahmadrastibarzoki/ChatHandoffKit/blob/main/docs/drive-oauth-acceptance.md) is explicitly **not a completed real-account test**. Do not assume that Google authorization, a full push/pull round trip or conflict handling has been validated against a live account.
 
 The adapter also does not automatically merge conflicts, delete files or continuously synchronize GitHub and Google Drive. For important data, use reviewed backups and a tested workflow rather than treating an experimental adapter as a production backup system.
+
+A handoff is an evidence pointer rather than an execution permit. At resume time, distinguish facts that were verified at a previous checkpoint from current state. Recheck the relevant repository, test result or source system before changing anything. An old approval recorded in Markdown must not be replayed as a new authorization. The [human-in-the-loop approval and audit guide](/insights/human-in-the-loop-ai-workflows-approval-audit-failure-recovery/) explains action-specific approval and reconciliation, and the [AI product engineering guide](/insights/from-ai-prototype-to-usable-product/) shows where a reviewed handoff fits in the larger workflow.
 
 ## 7. Common failure modes and how to avoid them
 

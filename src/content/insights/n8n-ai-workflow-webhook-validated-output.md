@@ -4,7 +4,7 @@ description: "Build an n8n AI workflow with a POST webhook, model HTTP request, 
 summary: "An independent hands-on tutorial for building a six-node AI-assisted request intake workflow. Run a deterministic local model API fixture, test successful and rejected requests, then understand how to replace the fixture with a real provider safely."
 category: "AI Automation & Engineering"
 datePublished: 2026-12-02
-dateModified: 2026-12-04
+dateModified: 2026-12-05
 keywords:
   - "n8n AI workflow"
   - "n8n webhook tutorial"
@@ -157,6 +157,12 @@ This is a fixed workflow with a model call, not an autonomous agent. The model c
 The demo disables saved successful and failed execution data in its workflow settings, but that is not a comprehensive logging or retention guarantee. Review instance logs, reverse proxies, model providers and access to executions. Treat model summaries as untrusted text when rendering elsewhere. Establish a real human approval workflow and independently verify permissions before any new send or write node is added.
 
 For design patterns involving approval and audit evidence, see [Human-in-the-loop AI workflows](/insights/human-in-the-loop-ai-workflows-approval-audit-failure-recovery/).
+
+## Separate integration acceptance from model acceptance
+
+A green fixture test establishes that the tested request/response paths work with controlled inputs. Before substituting a real model, define a labeled evaluation set with expected categories and review decisions; record the model/version, prompt, evaluation dataset, policy and the error counts. Report the proportion of cases incorrectly allowed into a draft route separately from cases unnecessarily sent to review. Inspect incorrect cases instead of tuning on the final evaluation set. An accepted draft is not permission to send it.
+
+If the task can be solved entirely with deterministic rules, skip the LLM. If it requires model-selected tools, compare that design with this fixed workflow using [the workflow and agent design guide](/insights/from-ai-prototype-to-usable-product/) and [the MCP read-only preview case study](/insights/ai-task-management-portal-mcp-approval-gates/). Keep external actions outside the tutorial's tested boundary.
 
 ## Frequently asked questions
 

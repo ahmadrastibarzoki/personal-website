@@ -4,7 +4,7 @@ description: "Design safer AI-assisted actions with proposal-bound approvals, se
 summary: "Human oversight is useful only when an approval refers to a specific action, record version and authorized reviewer. This practical guide follows a fictional purchase-request workflow through evidence, policy checks, human review, secure execution, audit and timeout recovery."
 category: "Applied AI & Systems Engineering"
 datePublished: 2026-11-18
-dateModified: 2026-11-18
+dateModified: 2026-12-05
 keywords:
   - "Human-in-the-Loop AI"
   - "AI Workflow Approval"
@@ -201,6 +201,12 @@ I would test the controls in isolation **and** end to end, with synthetic fixtur
 - **UI comprehension:** users distinguish proposal, approval, execution and receipt without verbal guidance.
 
 For measurement, report observable results such as unauthorized actions blocked in a test suite, stale-approval rejection, retry behavior and user comprehension. Do not promote simulated tests into claims about production reliability. A successful unit test is evidence about that test, not proof of the whole system's safety.
+
+## Decide whether an approval is needed before adding a writer
+
+A draft, a read-only lookup and an irreversible action should not be treated as equivalent. For a draft-only classification example, see [the n8n validated-output tutorial](/insights/n8n-ai-workflow-webhook-validated-output/): its fixture never authorizes a send. For a consequential write, enforce permissions and proposal validity in the trusted executor and reconcile the outcome when it is uncertain. A stored project handoff can explain why a decision was made, but it does not substitute for the live approval or audit record; see [the checkpoint and resume guide](/insights/portable-ai-project-memory-checkpoint-resume-guide/).
+
+The [AI product engineering guide](/insights/from-ai-prototype-to-usable-product/) compares fixed workflows, bounded AI workflows and tool-using agents. Choose the simplest design that satisfies the actual task and risk.
 
 ## Frequently asked questions
 

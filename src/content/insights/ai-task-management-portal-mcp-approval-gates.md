@@ -4,7 +4,7 @@ description: "An evidence-aware engineering case study of a developing AI task-m
 summary: "A natural-language command becomes useful only when the surrounding system can explain its source, validate permissions and stop unsafe actions. This in-development case study separates working read-only previews from the stronger controls still required for authorized production writes."
 category: "Applied AI Engineering"
 datePublished: 2026-10-14
-dateModified: 2026-10-14
+dateModified: 2026-12-05
 keywords:
   - "Applied AI Engineering"
   - "MCP"
@@ -56,6 +56,10 @@ Model Context Protocol (MCP) can standardize how an assistant discovers or invok
 However, **MCP is an interface protocol, not an automatic authorization system**. An MCP tool can be read-only, or it can expose a privileged operation; the surrounding architecture must decide which is appropriate. Authentication, task-level authorization, input validation and auditing still belong in the trusted application and integration layers.
 
 In my current experimental workflow, the relevant progress has been on the *read-only* side: retrieving a task, comparing it with its expected project and board, and preparing a decision preview. That is valuable engineering progress, but it does not establish permission to approve or reject real tasks automatically.
+
+For a fixed classification task that does not need tool selection, [the bounded n8n workflow tutorial](/insights/n8n-ai-workflow-webhook-validated-output/) is a simpler starting point. When a proposed change does require human authorization, [the proposal-bound approval and reconciliation guide](/insights/human-in-the-loop-ai-workflows-approval-audit-failure-recovery/) explains the separate controls. Neither an available MCP tool nor a valid model response is approval to execute a write.
+
+For the user-facing decision states and a comparison of workflow designs, see [the AI product engineering guide](/insights/from-ai-prototype-to-usable-product/). The implementation evidence in the next section remains the original dated checkpoint; this cross-reference is not a new verification of the portal.
 
 ## A developing portal: verified versus proposed
 
