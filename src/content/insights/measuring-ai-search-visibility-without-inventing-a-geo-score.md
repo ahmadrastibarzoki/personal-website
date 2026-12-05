@@ -41,7 +41,7 @@ Generative Engine Optimization (GEO) is an evolving industry term for making con
 
 This article is a measurement-focused companion to [SEO and GEO for AI Search: Technical Foundations and Measurement](/insights/seo-geo-ai-search-foundations). All numerical examples below are synthetic. No client data, real campaign performance or universal GEO ranking is presented.
 
-![Conceptual framework: eligibility, visibility, visits and outcomes are distinct evidence layers](/images/ai-search-visibility-evidence.svg)
+<img src="/images/ai-search-visibility-evidence.svg" alt="Conceptual framework: eligibility, visibility, visits and outcomes are distinct evidence layers" width="1600" height="900">
 
 ## 1. Separate four kinds of evidence
 

@@ -31,7 +31,7 @@ For my personal website, I did not want the form to disappear into a generic inb
 
 The result is deliberately modest. It is not a CRM and it is not meant to imitate one. It is a low-volume, transparent workflow built around the needs of a personal professional website.
 
-![Architecture of the lead pipeline](/images/lead-pipeline-architecture.png)
+<img src="/images/lead-pipeline-architecture.png" alt="Architecture of the lead pipeline" width="1400" height="735">
 
 ## The flow
 

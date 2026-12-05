@@ -152,7 +152,7 @@ h1, h2, h3 {
 
 h1 { max-width: 900px; font-size: clamp(3rem, 8vw, 6rem); }
 h2 { font-size: clamp(2rem, 5vw, 3.2rem); }
-h3 { font-size: 1.24rem; }
+h3, h2:where(.standalone-heading) { font-size: 1.24rem; }
 
 .lead {
   max-width: 780px;
@@ -581,14 +581,14 @@ h3 { font-size: 1.24rem; }
 .cv-section {
   padding-bottom: 1.15rem;
 }
-.cv-page h2 {
+.cv-page h2:where(:not(.standalone-heading)) {
   margin-top: .28rem;
   margin-bottom: .6rem;
   font-size: clamp(1.2rem, 2vw, 1.45rem);
   line-height: 1.25;
   letter-spacing: -.015em;
 }
-.cv-page h3 {
+.cv-page :is(h3, h2:where(.standalone-heading)) {
   font-size: 1rem;
   line-height: 1.38;
   letter-spacing: -.01em;
@@ -610,7 +610,7 @@ h3 { font-size: 1.24rem; }
 .cv-page .profile-body {
   padding: 1rem 1.05rem 1.15rem;
 }
-.cv-page .profile-body h3 {
+.cv-page .profile-body :is(h3, h2:where(.standalone-heading)) {
   font-size: 1.08rem;
 }
 .cv-page .mini-list {
@@ -711,10 +711,10 @@ h3 { font-size: 1.24rem; }
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
-  .cv-page h2 {
+  .cv-page h2:where(:not(.standalone-heading)) {
     font-size: 1.25rem;
   }
-  .cv-page h3 {
+  .cv-page :is(h3, h2:where(.standalone-heading)) {
     font-size: .98rem;
   }
   .cv-page p,
@@ -785,6 +785,10 @@ h3 { font-size: 1.24rem; }
   flex-shrink: 0;
   gap: .65rem;
   flex-wrap: wrap;
+}
+
+:root[data-theme='dark'] .consent-actions .button.primary {
+  color: var(--bg);
 }
 
 @media (max-width: 760px) {
@@ -1104,7 +1108,7 @@ html[dir='rtl'] .inline-link,html[dir='rtl'] .article-sources a{unicode-bidi:pla
   margin-bottom: .25rem;
   font-size: .8rem;
   font-weight: 700;
-  opacity: .68;
+  color: var(--muted);
 }
 
 .identity-grid dd {
@@ -1115,7 +1119,7 @@ html[dir='rtl'] .inline-link,html[dir='rtl'] .article-sources a{unicode-bidi:pla
 .author-alias {
   margin: -.25rem 0 .65rem;
   font-size: .88rem;
-  opacity: .72;
+  color: var(--muted);
 }
 
 html[dir='rtl'] .identity-grid dd[dir='ltr'],
@@ -1367,7 +1371,7 @@ html[dir='rtl'] .page-hero .lead {
 }
 
 /* Persian cards read better with slightly calmer typography */
-html[dir='rtl'] .card h3,
+html[dir='rtl'] .card :is(h3, h2:where(.standalone-heading)),
 html[dir='rtl'] .insight-card h2 {
   line-height: 1.55;
 }
@@ -1614,7 +1618,7 @@ html[dir='ltr'] .insights-hero h1 {
 }
 
 /* Make long card titles less cramped */
-html[dir='ltr'] .card h3,
+html[dir='ltr'] .card :is(h3, h2:where(.standalone-heading)),
 html[dir='ltr'] .insight-card h2 {
   text-wrap: balance;
 }
@@ -3649,7 +3653,7 @@ h1 {
   font-size: clamp(2.7rem, 6.2vw, 5.25rem);
 }
 
-h2 {
+h2:where(:not(.standalone-heading)) {
   font-size: clamp(1.85rem, 4.2vw, 2.9rem);
 }
 
@@ -3714,6 +3718,12 @@ html[dir='rtl'] .article-body h2 {
 html[dir='rtl'] .lead-form-intro h2 {
   font-size: clamp(1.42rem, 2.3vw, 1.9rem);
   line-height: 1.6;
+}
+
+.article-body :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
 }
 
 /* Keep article diagrams/images inside the reading column on every screen. */

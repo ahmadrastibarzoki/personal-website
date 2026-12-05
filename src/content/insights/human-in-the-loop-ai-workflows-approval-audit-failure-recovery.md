@@ -30,7 +30,7 @@ sources:
   - title: "Microsoft — Guidelines for Human-AI Interaction"
     url: "https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/"
   - title: "AWS Well-Architected — Make mutating operations idempotent"
-    url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_prevent_interaction_failure_idempotent.html"
+    url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html"
 ---
 
 ## When an AI recommendation becomes an action, who is responsible?
@@ -41,7 +41,7 @@ The design challenge is **not simply whether a human clicks “Approve.”** It 
 
 This guide develops a practical architecture for **human-in-the-loop (HITL) AI workflows**, with approval, audit and failure recovery treated as separate engineering concerns. It is a design pattern, **not documentation of a deployed product**. Every request ID, status and example below is fictional.
 
-![Illustrative sequence: AI proposal, policy gate, human review, authorized execution and audit/recovery](/images/human-in-the-loop-ai-approval-audit-recovery.svg)
+<img src="/images/human-in-the-loop-ai-approval-audit-recovery.svg" alt="Illustrative sequence: AI proposal, policy gate, human review, authorized execution and audit/recovery" width="1600" height="900">
 
 ### The short version
 
@@ -153,7 +153,7 @@ There are at least three possibilities:
 2. It received the command and applied the change, but the response was lost.
 3. It received the command and is still processing.
 
-Blindly retrying may create duplicate work or trigger another side effect. A more reliable approach combines **idempotency**, **state reconciliation** and a clear **unknown-outcome state**. AWS's [Well-Architected guidance on idempotent mutations](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_prevent_interaction_failure_idempotent.html) explains why repeated requests should not produce repeated effects.
+Blindly retrying may create duplicate work or trigger another side effect. A more reliable approach combines **idempotency**, **state reconciliation** and a clear **unknown-outcome state**. AWS's [Well-Architected guidance on idempotent mutations](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html) explains why repeated requests should not produce repeated effects.
 
 For this fictional workflow, I would design the sequence as follows:
 

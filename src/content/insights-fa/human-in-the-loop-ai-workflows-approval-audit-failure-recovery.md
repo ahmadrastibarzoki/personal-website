@@ -30,7 +30,7 @@ sources:
   - title: "مایکروسافت — راهنمای تعامل انسان و هوش مصنوعی"
     url: "https://www.microsoft.com/en-us/haxtoolkit/ai-guidelines/"
   - title: "AWS Well-Architected — اجرای بدون اثر تکراری عملیات تغییردهنده"
-    url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_prevent_interaction_failure_idempotent.html"
+    url: "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html"
 ---
 
 ## وقتی پیشنهاد هوش مصنوعی به اقدام تبدیل می‌شود، مسئولیت با کیست؟
@@ -41,7 +41,7 @@ sources:
 
 در این مقاله یک الگوی عملی برای طراحی گردش‌کار **Human-in-the-Loop یا HITL** ارائه می‌کنم. تأیید، ثبت ردگیری تصمیم و بازیابی خطا را سه موضوع متفاوت اما مرتبط در نظر می‌گیریم. این متن **طرح معماری و آموزشی است، نه مستندات یک سامانه مستقر**. همه شناسه‌ها، وضعیت‌ها و مثال‌ها ساختگی‌اند.
 
-![مسیر مفهومی پیشنهاد هوش مصنوعی، کنترل مجوز، بررسی انسانی، اجرای محدود و ثبت نتیجه](/images/human-in-the-loop-ai-approval-audit-recovery.svg)
+<img src="/images/human-in-the-loop-ai-approval-audit-recovery.svg" alt="مسیر مفهومی پیشنهاد هوش مصنوعی، کنترل مجوز، بررسی انسانی، اجرای محدود و ثبت نتیجه" width="1600" height="900">
 
 ### خلاصه معماری پیشنهادی
 
@@ -153,7 +153,7 @@ sources:
 2. درخواست رسیده و اجرا شده باشد، ولی پاسخ آن برنگشته باشد.
 3. درخواست دریافت شده و هنوز در حال پردازش باشد.
 
-ارسال دوباره بدون بررسی ممکن است عملیات تکراری یا اثر جانبی ناخواسته ایجاد کند. الگوی بهتر ترکیبی از **اجرای بدون اثر تکراری (Idempotency)**، **تطبیق وضعیت واقعی** و حالت **نتیجه نامشخص** است. [راهنمای AWS درباره عملیات تغییردهنده idempotent](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_prevent_interaction_failure_idempotent.html) توضیح می‌دهد چرا اجرای چندباره یک درخواست نباید اثر چندباره ایجاد کند.
+ارسال دوباره بدون بررسی ممکن است عملیات تکراری یا اثر جانبی ناخواسته ایجاد کند. الگوی بهتر ترکیبی از **اجرای بدون اثر تکراری (Idempotency)**، **تطبیق وضعیت واقعی** و حالت **نتیجه نامشخص** است. [راهنمای AWS درباره عملیات تغییردهنده idempotent](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel04-bp04.html) توضیح می‌دهد چرا اجرای چندباره یک درخواست نباید اثر چندباره ایجاد کند.
 
 در سناریوی فرضی این مقاله، مسیر مناسب چنین است:
 
