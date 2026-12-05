@@ -39,7 +39,7 @@ A workflow that calls a language model is easy to demonstrate. A workflow that h
 
 This independent example uses **n8n 2.49.8**, a local deterministic HTTP fixture and invented data. The fixture mimics the shape of a chat-completions response; it does not perform language-model inference. This distinction makes the integration test repeatable without API credentials. Real model accuracy and production readiness require separate evaluation.
 
-The approach complements my [Applied AI course case study](/projects/applied-ai-masterclass) for Pelle be Pelle, and the [independent public course examples](https://github.com/ahmadrastibarzoki/applied-ai-masterclass). The tutorial is newly written, not a redistribution of the commercial course.
+The approach complements my [Applied AI course case study](/projects/applied-ai-masterclass/) for Pelle be Pelle, and the [independent public course examples](https://github.com/ahmadrastibarzoki/applied-ai-masterclass). The tutorial is newly written, not a redistribution of the commercial course.
 
 <img src="/images/n8n-ai-workflow-validation.svg" alt="Workflow architecture and fail-closed paths" width="1600" height="900">
 
@@ -79,7 +79,7 @@ An example successful response from the fixture is:
 }
 ```
 
-Validated means the response meets the contract. It does not mean that the classification or summary is factually correct. Read [Practical data validation for AI-ready pipelines](/insights/practical-data-validation-ai-ready-pipelines) for the distinction between structural and semantic checks.
+Validated means the response meets the contract. It does not mean that the classification or summary is factually correct. Read [Practical data validation for AI-ready pipelines](/insights/practical-data-validation-ai-ready-pipelines/) for the distinction between structural and semantic checks.
 
 ## 3. Understand each node
 
@@ -156,7 +156,7 @@ This is a fixed workflow with a model call, not an autonomous agent. The model c
 
 The demo disables saved successful and failed execution data in its workflow settings, but that is not a comprehensive logging or retention guarantee. Review instance logs, reverse proxies, model providers and access to executions. Treat model summaries as untrusted text when rendering elsewhere. Establish a real human approval workflow and independently verify permissions before any new send or write node is added.
 
-For design patterns involving approval and audit evidence, see [Human-in-the-loop AI workflows](/insights/human-in-the-loop-ai-workflows-approval-audit-failure-recovery).
+For design patterns involving approval and audit evidence, see [Human-in-the-loop AI workflows](/insights/human-in-the-loop-ai-workflows-approval-audit-failure-recovery/).
 
 ## Frequently asked questions
 

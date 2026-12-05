@@ -85,5 +85,5 @@ The most useful analytics system is not the one with the most charts. It is the 
 
 ## Related
 
-- [Public projects](/projects)
-- [Professional profile](/cv)
+- [Public projects](/projects/)
+- [Professional profile](/cv/)

@@ -155,7 +155,7 @@ Graph autoencoders can learn representations by reconstructing structure, attrib
 
 The mapping from reconstruction errors to anomaly scores—normalization, weighting, sampling, and whether a model can reconstruct anomalous structures—must be studied under the same evaluation rules as the encoder itself.
 
-I discuss the modeling side in my earlier [guide to graph autoencoders for anomaly detection](/insights/graph-anomaly-detection-autoencoders). The companion [public Graph Anomaly Detection repository](https://github.com/ahmadrastibarzoki/graph-anomaly-detection) offers a clean-room implementation context.
+I discuss the modeling side in my earlier [guide to graph autoencoders for anomaly detection](/insights/graph-anomaly-detection-autoencoders/). The companion [public Graph Anomaly Detection repository](https://github.com/ahmadrastibarzoki/graph-anomaly-detection) offers a clean-room implementation context.
 
 ## The conclusion: evaluate the claim, not just the score
 
@@ -167,6 +167,6 @@ If we want graph anomaly detection systems people can trust, evaluation design i
 
 ## Related reading
 
-- [Graph Anomaly Detection with Graph Autoencoders](/insights/graph-anomaly-detection-autoencoders)
-- [Selected public projects](/projects)
-- [Research interests](/research)
+- [Graph Anomaly Detection with Graph Autoencoders](/insights/graph-anomaly-detection-autoencoders/)
+- [Selected public projects](/projects/)
+- [Research interests](/research/)

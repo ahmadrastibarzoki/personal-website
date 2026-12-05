@@ -154,4 +154,4 @@ UX خوب فقط به ظاهر زیبا محدود نمی‌شود. کاربر �
 
 معیار پیشرفت همیشه اضافه‌شدن قابلیت جدید نیست. گاهی پیشرفت واقعی زمانی است که کاربر بدون حضور توسعه‌دهنده کنار دستش، بفهمد سیستم **چه کاری کرده و چه کاری هنوز انجام نداده است**.
 
-**مطالب مرتبط:** [مرزهای تأیید انسانی، MCP و API در مدیریت تسک](/fa/insights/ai-task-management-portal-mcp-approval-gates) · [حافظه پایدار پروژه‌های هوش مصنوعی](/fa/insights/chathandoffkit-persistent-ai-project-memory)
+**مطالب مرتبط:** [مرزهای تأیید انسانی، MCP و API در مدیریت تسک](/fa/insights/ai-task-management-portal-mcp-approval-gates/) · [حافظه پایدار پروژه‌های هوش مصنوعی](/fa/insights/chathandoffkit-persistent-ai-project-memory/)

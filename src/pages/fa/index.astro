@@ -9,8 +9,8 @@ const latestInsights = (await getPublishedPersianInsights()).slice(0, 3);
 
 const websiteSchema = {
   '@type': 'WebSite',
-  '@id': 'https://ahmadrastibarzoki.ir/fa#website-fa',
-  url: 'https://ahmadrastibarzoki.ir/fa',
+  '@id': 'https://ahmadrastibarzoki.ir/fa/#website-fa',
+  url: 'https://ahmadrastibarzoki.ir/fa/',
   name: 'احمد راستی برزکی',
   alternateName: [
     'Ahmad Rasti Barzoki',
@@ -68,9 +68,9 @@ const websiteSchema = {
         </p>
 
         <div class="fa-home-actions">
-          <a class="button primary" href="/fa/projects">مشاهده پروژه‌ها</a>
-          <a class="button" href="/fa/about">درباره من</a>
-          <a class="button subtle" href="/fa/cv">رزومه</a>
+          <a class="button primary" href="/fa/projects/">مشاهده پروژه‌ها</a>
+          <a class="button" href="/fa/about/">درباره من</a>
+          <a class="button subtle" href="/fa/cv/">رزومه</a>
         </div>
 
         <div class="fa-credibility-strip" aria-label="خلاصه مسیر حرفه‌ای">
@@ -144,7 +144,7 @@ const websiteSchema = {
 
       <div class="grid">
         {latestInsights.map((post) => (
-          <a class="card insight-home-card" href={`/fa/insights/${post.id}`}>
+          <a class="card insight-home-card" href={`/fa/insights/${post.id}/`}>
             <span class="tag">{post.data.category}</span>
             <h3>{post.data.title}</h3>
             <p>{post.data.description}</p>
@@ -153,7 +153,7 @@ const websiteSchema = {
       </div>
 
       <div class="actions">
-        <a class="button" href="/fa/insights">مشاهده همه یادداشت‌ها</a>
+        <a class="button" href="/fa/insights/">مشاهده همه یادداشت‌ها</a>
       </div>
     </div>
   </section>

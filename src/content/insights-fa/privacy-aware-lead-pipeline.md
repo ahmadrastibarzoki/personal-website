@@ -139,6 +139,6 @@ Honeypot یک راهکار کامل Anti-spam نیست. اگر Spam واقعی �
 
 ## مطالب مرتبط
 
-- [همکاری با من](/fa/services)
+- [همکاری با من](/fa/services/)
 - [مخزن عمومی سایت](https://github.com/ahmadrastibarzoki/personal-website)
-- [حریم خصوصی](/fa/privacy)
+- [حریم خصوصی](/fa/privacy/)

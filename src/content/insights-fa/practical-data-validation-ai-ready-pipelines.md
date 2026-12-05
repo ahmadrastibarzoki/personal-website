@@ -191,4 +191,4 @@ print(report["status"])  # PASS برای داده ساختگی سالم
 
 یک مدل AI ممکن است از داده اشتباه هم پاسخ ظاهراً قانع‌کننده بدهد. قبل از قوی‌ترکردن مدل، لازم است مطمئن شویم **اطلاعات به‌موقع، کامل و قابل‌تطبیق است و سیستم می‌داند چه زمانی نباید ادامه دهد**.
 
-**مطالب مرتبط:** [از نمونه اولیه AI تا محصول قابل‌استفاده](/fa/insights/from-ai-prototype-to-usable-product) · [مهندسی تحلیل داده](/fa/insights/retail-analytics-engineering) · [سنجش SEO/GEO](/fa/insights/seo-geo-ai-search-foundations)
+**مطالب مرتبط:** [از نمونه اولیه AI تا محصول قابل‌استفاده](/fa/insights/from-ai-prototype-to-usable-product/) · [مهندسی تحلیل داده](/fa/insights/retail-analytics-engineering/) · [سنجش SEO/GEO](/fa/insights/seo-geo-ai-search-foundations/)

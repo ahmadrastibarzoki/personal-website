@@ -33,7 +33,7 @@ const cards = allPosts.slice(firstIndex, firstIndex + INSIGHTS_PAGE_SIZE);
 const firstShown = allPosts.length === 0 ? 0 : firstIndex + 1;
 const lastShown = firstIndex + cards.length;
 const prefix = isFa ? '/fa/insights' : '/insights';
-const hrefForPage = (number: number) => number === 1 ? prefix : `${prefix}/page/${number}`;
+const hrefForPage = (number: number) => number === 1 ? `${prefix}/` : `${prefix}/page/${number}/`;
 const pagePath = hrefForPage(pageNumber);
 const numbers = Array.from({ length: totalPages }, (_, index) => index + 1);
 
@@ -51,8 +51,8 @@ const description = pageNumber === 1
 
 const blogSchema = {
   '@type': 'Blog',
-  '@id': new URL(`${prefix}#blog`, Astro.site).href,
-  url: new URL(prefix, Astro.site).href,
+  '@id': new URL(`${prefix}/#blog`, Astro.site).href,
+  url: new URL(`${prefix}/`, Astro.site).href,
   name: isFa ? 'یادداشت‌های احمد راستی برزکی' : 'Insights by Ahmad Rasti Barzoki',
   description: baseDescription,
   author: { '@id': new URL('/#person', Astro.site).href },
@@ -67,7 +67,7 @@ const listSchema = {
     '@type': 'ListItem',
     position: firstIndex + index + 1,
     name: post.data.title,
-    url: new URL(`${prefix}/${post.id}`, Astro.site).href
+    url: new URL(`${prefix}/${post.id}/`, Astro.site).href
   }))
 };
 ---
@@ -119,10 +119,10 @@ const listSchema = {
               </span>
             </div>
             <h2>
-              <a href={`${prefix}/${post.id}`}>{post.data.title}</a>
+              <a href={`${prefix}/${post.id}/`}>{post.data.title}</a>
             </h2>
             <p>{post.data.description}</p>
-            <a class="inline-link" href={`${prefix}/${post.id}`}>
+            <a class="inline-link" href={`${prefix}/${post.id}/`}>
               {isFa ? 'مطالعه مقاله ←' : 'Read article →'}
             </a>
           </article>

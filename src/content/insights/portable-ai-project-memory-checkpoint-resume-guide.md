@@ -41,7 +41,7 @@ You can paste the entire old conversation, but that is noisy and may omit the ve
 
 A better handoff is a **small set of reviewed project documents**: current state, important decisions, known failures, and the next action. This article walks through that approach using the public [ChatHandoffKit](https://github.com/ahmadrastibarzoki/ChatHandoffKit) command-line tool.
 
-This is a practical follow-up to my earlier [introduction to ChatHandoffKit](/insights/chathandoffkit-persistent-ai-project-memory). Here the emphasis is on **how to operate a checkpoint-and-resume workflow**, not why I created the project.
+This is a practical follow-up to my earlier [introduction to ChatHandoffKit](/insights/chathandoffkit-persistent-ai-project-memory/). Here the emphasis is on **how to operate a checkpoint-and-resume workflow**, not why I created the project.
 
 <img src="/images/portable-ai-project-memory-workflow.svg" alt="Conceptual flow of reviewed checkpoints, portable Markdown, version history and a bounded handoff" width="1600" height="900">
 
@@ -215,4 +215,4 @@ At the end of each meaningful work session, answer four questions: **What change
 
 That modest habit is the useful part of portable project memory. ChatHandoffKit offers a transparent implementation of the habit, but the quality of the handoff still depends on the quality of the review.
 
-**Start here:** [ChatHandoffKit source and README](https://github.com/ahmadrastibarzoki/ChatHandoffKit) · [Offline demo](https://github.com/ahmadrastibarzoki/ChatHandoffKit/blob/main/docs/workflow.md) · [Earlier design story](/insights/chathandoffkit-persistent-ai-project-memory)
+**Start here:** [ChatHandoffKit source and README](https://github.com/ahmadrastibarzoki/ChatHandoffKit) · [Offline demo](https://github.com/ahmadrastibarzoki/ChatHandoffKit/blob/main/docs/workflow.md) · [Earlier design story](/insights/chathandoffkit-persistent-ai-project-memory/)

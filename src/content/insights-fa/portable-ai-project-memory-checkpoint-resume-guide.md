@@ -41,7 +41,7 @@ sources:
 
 راهکار کاربردی این است که **حافظه‌ای کوچک، ساختاریافته و قابل بازبینی از پروژه** داشته باشیم: وضعیت فعلی، دلایل تصمیم‌ها، خطاهای شناخته‌شده و اقدام بعدی.
 
-این مقاله ادامه عملی نوشته قبلی من درباره [چرایی ساخت ChatHandoffKit](/fa/insights/chathandoffkit-persistent-ai-project-memory) است. این بار به‌جای معرفی دوباره ابزار، با یک مثال کاملاً ساختگی نشان می‌دهم چطور می‌توانیم از **Checkpoint** و **Resume** برای ادامه پروژه استفاده کنیم.
+این مقاله ادامه عملی نوشته قبلی من درباره [چرایی ساخت ChatHandoffKit](/fa/insights/chathandoffkit-persistent-ai-project-memory/) است. این بار به‌جای معرفی دوباره ابزار، با یک مثال کاملاً ساختگی نشان می‌دهم چطور می‌توانیم از **Checkpoint** و **Resume** برای ادامه پروژه استفاده کنیم.
 
 <img src="/images/portable-ai-project-memory-workflow.svg" alt="مسیر مفهومی ثبت وضعیت بررسی‌شده، ذخیره در Markdown، نگهداری تاریخچه و انتقال زمینه به چت بعدی" width="1600" height="900">
 
@@ -235,4 +235,4 @@ Markdown فایل‌هایی خوانا و قابل انتقال فراهم می
 
 اگر این چهار پاسخ به‌روز و قابل‌خواندن باشند، شروع گفت‌وگوی بعدی بسیار روشن‌تر خواهد بود. ChatHandoffKit یکی از راه‌های متن‌باز پیاده‌کردن این شیوه است؛ ولی کیفیت حافظه در نهایت به **دقت مستندسازی و بازبینی ما** وابسته می‌ماند.
 
-**برای شروع:** [سورس و README پروژه](https://github.com/ahmadrastibarzoki/ChatHandoffKit) · [راهنمای اجرای آفلاین](https://github.com/ahmadrastibarzoki/ChatHandoffKit/blob/main/docs/workflow.md) · [مقاله معرفی ChatHandoffKit](/fa/insights/chathandoffkit-persistent-ai-project-memory)
+**برای شروع:** [سورس و README پروژه](https://github.com/ahmadrastibarzoki/ChatHandoffKit) · [راهنمای اجرای آفلاین](https://github.com/ahmadrastibarzoki/ChatHandoffKit/blob/main/docs/workflow.md) · [مقاله معرفی ChatHandoffKit](/fa/insights/chathandoffkit-persistent-ai-project-memory/)

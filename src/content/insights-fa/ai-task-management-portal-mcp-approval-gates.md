@@ -132,6 +132,6 @@ API قابل‌اعتماد و کنترل ورودی و مجوز
 
 ## مطالب مرتبط
 
-- [پروژه‌ها](/fa/projects)
-- [پژوهش](/fa/research)
+- [پروژه‌ها](/fa/projects/)
+- [پژوهش](/fa/research/)
 - [پروژه متن‌باز ChatHandoffKit](https://github.com/ahmadrastibarzoki/ChatHandoffKit)

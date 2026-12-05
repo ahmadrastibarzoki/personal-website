@@ -77,9 +77,9 @@ This makes generative-AI integration an iterative design problem. Policies and a
 
 ## Connection to EGenAI-DBR
 
-This way of thinking is closely connected to my peer-reviewed work on [EGenAI-DBR: A Design-Based Framework for Responsible Generative AI Integration in Higher Education](/publications). The broader goal is to move from broad statements about AI toward structured, context-sensitive integration that can be designed, evaluated and improved.
+This way of thinking is closely connected to my peer-reviewed work on [EGenAI-DBR: A Design-Based Framework for Responsible Generative AI Integration in Higher Education](/publications/). The broader goal is to move from broad statements about AI toward structured, context-sensitive integration that can be designed, evaluated and improved.
 
 ## Related
 
-- [Publication details](/publications)
-- [Research interests](/research)
+- [Publication details](/publications/)
+- [Research interests](/research/)
