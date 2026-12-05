@@ -4,7 +4,7 @@ description: "A hands-on Python and SQL guide to checking freshness, duplicate k
 summary: "A pipeline can run on time yet deliver an incomplete or misleading dataset. Learn how to validate per-source freshness, duplicate business keys and reconciled amounts, using reproducible synthetic Python and SQLite examples."
 category: "Data Engineering & Applied AI"
 datePublished: 2026-11-09
-dateModified: 2026-11-09
+dateModified: 2026-12-05
 keywords:
   - "Data Engineering"
   - "Data Quality"
@@ -182,6 +182,10 @@ A useful acceptance checklist asks whether:
 The [dbt data-testing documentation](https://docs.getdbt.com/docs/build/data-tests) describes reusable `unique`, `not_null`, `accepted_values` and `relationships` checks. They are useful building blocks, but an independent reconciliation contract remains domain-specific.
 
 A green CI check on **synthetic fixtures** only establishes that the tested logic behaves as expected for those fixtures. It is not evidence of production correctness or a measured reduction in operational errors.
+
+### Data validation and model-output validation are different gates
+
+The freshness and reconciliation checks here assess the input dataset against an independent contract. A language-model response can still be wrong even if that input passes. Conversely, valid JSON from a model cannot repair stale or incomplete source data. The [n8n validated-output tutorial](/insights/n8n-ai-workflow-webhook-validated-output/) illustrates an independent response gate; the [approval and failure-recovery guide](/insights/human-in-the-loop-ai-workflows-approval-audit-failure-recovery/) explains why a successful validation is not authorization for a write. Together with the [AI product engineering guide](/insights/from-ai-prototype-to-usable-product/), these examples separate data quality, model behavior and execution authority.
 
 ## The takeaway
 

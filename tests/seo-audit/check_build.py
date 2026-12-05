@@ -71,6 +71,53 @@ class BuildChecks(unittest.TestCase):
                 self.assertIn(link, locations)
                 self.assertTrue(link.endswith("/"))
                 self.assertEqual(guid, link.rstrip("/"), "RSS GUID must retain its pre-migration value")
+    def test_ai_automation_cluster(self):
+        # Required editorial links, rather than a synthetic all-to-all mesh.
+        slugs = {
+            "hub": "from-ai-prototype-to-usable-product",
+            "portal": "ai-task-management-portal-mcp-approval-gates",
+            "kit": "chathandoffkit-persistent-ai-project-memory",
+            "memory": "portable-ai-project-memory-checkpoint-resume-guide",
+            "hitl": "human-in-the-loop-ai-workflows-approval-audit-failure-recovery",
+            "n8n": "n8n-ai-workflow-webhook-validated-output",
+            "data": "practical-data-validation-ai-ready-pipelines",
+        }
+        required = {
+            "hub": {"portal", "kit", "memory", "hitl", "n8n", "data"},
+            "portal": {"hub", "n8n", "hitl"},
+            "kit": {"hub", "memory"},
+            "memory": {"hub", "kit", "hitl"},
+            "hitl": {"hub", "portal", "data", "n8n", "memory"},
+            "n8n": {"hub", "portal", "data", "hitl"},
+            "data": {"hub", "n8n", "hitl"},
+        }
+        for locale in ("", "fa/"):
+            base = "/" + locale + "insights/"
+            titles = set()
+            count = 0
+            for key, slug in slugs.items():
+                with self.subTest(locale=locale, article=slug):
+                    route = base + slug + "/"
+                    file = ROOT / route.lstrip("/") / "index.html"
+                    self.assertTrue(file.is_file(), route)
+                    page = Page(file)
+                    canonical = "https://ahmadrastibarzoki.ir" + route
+                    self.assertEqual(page.meta.get("og:url"), canonical)
+                    title = page.meta.get("og:title")
+                    self.assertTrue(title, route)
+                    self.assertNotIn(title, titles, route)
+                    titles.add(title)
+                    self.assertTrue(page.meta.get("description"), route)
+                    for target in required[key]:
+                        href = base + slugs[target] + "/"
+                        self.assertIn(href, page.links, f"{route} -> {href}")
+                        self.assertTrue((ROOT / href.lstrip("/") / "index.html").is_file(), href)
+                        count += 1
+                    # Cluster links must preserve the reader's language.
+                    other_base = "/insights/" if locale else "/fa/insights/"
+                    for target_slug in slugs.values():
+                        self.assertNotIn(other_base + target_slug + "/", page.links if target_slug != slug else [], route)
+            print(f"AI automation cluster {locale or 'en/'}: {len(titles)} pages; {count} required directed links")
     def test_identity(self):
         for file in ROOT.rglob("*.html"):
             text = file.read_text(encoding="utf-8")

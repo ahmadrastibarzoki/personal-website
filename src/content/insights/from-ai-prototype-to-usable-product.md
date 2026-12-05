@@ -1,10 +1,10 @@
 ---
-title: "From AI Prototype to Usable Product: UX, Feedback and Safety"
-description: "A practical guide to turning an AI prototype into a usable product through clear interfaces, user feedback, validation, graceful failure and security boundaries."
+title: "From AI Prototype to Product: Workflows, Agents, UX and Safety"
+description: "Choose between rule-based automation, bounded AI workflows and agents. Design usable interfaces, validation, feedback and safe execution."
 summary: "A model response or a successful API call is not the same as a useful outcome. Reliable AI products make the next action clear, separate suggestions from permissions, explain uncertainty, recover from errors and measure whether people can complete real tasks."
 category: "Applied AI & Product Engineering"
 datePublished: 2026-11-04
-dateModified: 2026-11-04
+dateModified: 2026-12-05
 keywords:
   - "AI product engineering"
   - "AI user experience"
@@ -28,6 +28,8 @@ sources:
     url: "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html"
   - title: "NIST — AI Risk Management Framework"
     url: "https://www.nist.gov/itl/ai-risk-management-framework"
+  - title: "OWASP Agentic Applications 2026 — ASI02: Tool Misuse and Exploitation"
+    url: "https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/"
 ---
 
 ## A working demo answers a question. A usable product helps someone finish a task.
@@ -41,6 +43,30 @@ This article is a practical engineering guide, **not a claim that a particular c
 <img src="/images/ai-prototype-to-usable-product-ux.svg" alt="A conceptual journey from AI prototype to human review and an understandable, safer product" width="1440" height="810">
 
 The distinction matters because an AI product combines at least three systems: the model, the application enforcing rules, and the interface through which a person understands and controls outcomes.
+
+## Choose the smallest workflow that can complete the task
+
+Not every automation needs an LLM, and not every LLM workflow needs an agent. Start with the decision that must be made, the allowed actions and the evidence required for completion.
+
+| Design | Use when | What to verify |
+| --- | --- | --- |
+| Deterministic workflow | Inputs and business rules can specify a reliable route without a model | Input contract, rule coverage, error handling and reconciliation |
+| Bounded AI workflow | Unstructured text needs interpretation, but the application can define the allowed routes | Model-output validation, labeled evaluation, uncertain-case handling and no unauthorized side effects |
+| Tool-using agent | A task genuinely requires choosing between tools or planning multiple steps | Tool allowlists, least privilege, step and cost budgets, approval for consequential actions and verified outcomes |
+
+These are design categories, not mutually exclusive products: a system can combine deterministic controls with a model or a bounded agent. For a fictional customer inquiry, a structured form may need only rules; a free-text message may need a classification draft; an agent that retrieves evidence from several systems adds a different permission and verification problem. Do not grant execution rights merely because a model can describe an action. This distinction is consistent with the [OWASP guidance on tool misuse and exploitation](https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/).
+
+### A practical reading path for AI automation
+
+Choose the next guide based on the problem you are solving:
+
+- **Validate incoming data:** [Data freshness, duplicate keys and reconciliation](/insights/practical-data-validation-ai-ready-pipelines/) covers independent controls before a pipeline feeds an AI system.
+- **Build a first bounded workflow:** [n8n webhook and validated model output](/insights/n8n-ai-workflow-webhook-validated-output/) provides a downloadable, deterministic integration fixture rather than a live-model benchmark.
+- **Expose tools safely:** [MCP task-management portal and read-only previews](/insights/ai-task-management-portal-mcp-approval-gates/) explains a dated development checkpoint and the separation between available tools and granted authority.
+- **Approve and recover:** [Human-in-the-loop approvals, audit and failure recovery](/insights/human-in-the-loop-ai-workflows-approval-audit-failure-recovery/) describes a conceptual executor boundary and uncertain outcomes.
+- **Preserve context:** [ChatHandoffKit design and limitations](/insights/chathandoffkit-persistent-ai-project-memory/) explains the project, while [Checkpoint and resume tutorial](/insights/portable-ai-project-memory-checkpoint-resume-guide/) shows how to operate the reviewed Markdown handoff.
+
+This reading path is a collection of independent examples and design guides, not evidence that they have been integrated into one deployed system.
 
 ## 1. Define the user outcome before choosing the model
 

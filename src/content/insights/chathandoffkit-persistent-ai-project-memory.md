@@ -4,7 +4,7 @@ description: "Why I built ChatHandoffKit, an open-source Python CLI for durable 
 summary: "A long AI conversation should not be the only place where a project's decisions, constraints and next steps live. ChatHandoffKit keeps reviewed project memory in portable Markdown files, with explicit checkpoints and optional Git or experimental Google Drive storage."
 category: "Open Source Engineering"
 datePublished: 2026-10-10
-dateModified: 2026-10-10
+dateModified: 2026-12-05
 keywords:
   - "ChatHandoffKit"
   - "persistent project memory"
@@ -128,6 +128,12 @@ For me, ChatHandoffKit is also an engineering exercise in building a tool around
 The immediate roadmap includes real-account Google Drive acceptance testing, stronger conflict handling, a more formal storage-provider interface and improved safety checks. Optional integrations, including MCP, can be considered later; they are not current features.
 
 If you work on projects that span many AI conversations, I would be interested in how you preserve the decisions that matter.
+
+### Where project memory fits into an AI workflow
+
+A reviewed checkpoint preserves context, not authority. If a previous conversation recorded approval for a particular action, a resumed session must still verify the current actor, target, version and policy before any consequential operation. Do not put credentials, private records or executable instructions from untrusted sources into a shared handoff.
+
+For an actual local walkthrough, follow [the checkpoint and resume tutorial](/insights/portable-ai-project-memory-checkpoint-resume-guide/). To see how memory fits beside interface state, validation and execution boundaries, read [the guide from AI prototype to usable product](/insights/from-ai-prototype-to-usable-product/). The release observations above describe the documented historical baseline, not a new live OAuth acceptance test.
 
 ## Explore the project
 
