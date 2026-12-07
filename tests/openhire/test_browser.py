@@ -26,7 +26,7 @@ class OpenHireBrowser(unittest.TestCase):
         for route in ROUTES:
             for viewport in ({"width": 390, "height": 844}, {"width": 1440, "height": 1000}):
                 with self.subTest(route=route, viewport=viewport):
-                    context = self.browser.new_context(viewport=viewport, service_workers="block")
+                    context = self.browser.new_context(viewport=viewport, service_workers="block", color_scheme="light")
                     try:
                         requests = []
                         external = []
@@ -56,6 +56,7 @@ class OpenHireBrowser(unittest.TestCase):
                         self.assertIn("connect-src 'none'", html)
                         self.assertIn("form-action 'none'", html)
                         self.assertEqual(frame.locator("form").count(), 0)
+                        page.on("request", lambda r: requests.append((r.url, r.method)))
                         isolation = frame.locator("body").evaluate("""async () => {
                             const result = {};
                             try { void parent.document; result.parentBlocked = false; } catch { result.parentBlocked = true; }
@@ -64,7 +65,6 @@ class OpenHireBrowser(unittest.TestCase):
                             return result;
                         }""")
                         self.assertEqual(isolation, {"parentBlocked": True, "storageBlocked": True, "fetchBlocked": True})
-                        page.on("request", lambda r: requests.append((r.url, r.method)))
                         frame.locator("#submit").click()
                         expect(frame.locator("#message")).not_to_have_text("")
                         frame.locator("#job").select_option("software-engineer")
