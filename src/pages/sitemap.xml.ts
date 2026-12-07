@@ -4,7 +4,7 @@ import { getPublishedInsights, getPublishedPersianInsights, insightModifiedDate 
 export const prerender = true;
 
 const staticPairs=[
-  ['/','/fa'],['/about','/fa/about'],['/research','/fa/research'],['/projects','/fa/projects'],['/projects/applied-ai-masterclass','/fa/projects/applied-ai-masterclass'],
+  ['/','/fa'],['/about','/fa/about'],['/research','/fa/research'],['/projects','/fa/projects'],['/projects/applied-ai-masterclass','/fa/projects/applied-ai-masterclass'],['/projects/openhire','/fa/projects/openhire'],
   ['/publications','/fa/publications'],['/services','/fa/services'],['/privacy','/fa/privacy'],['/cv','/fa/cv'],['/contact','/fa/contact'],['/insights','/fa/insights']
 ] as const;
 

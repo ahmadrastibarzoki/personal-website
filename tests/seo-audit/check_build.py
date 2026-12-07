@@ -118,6 +118,26 @@ class BuildChecks(unittest.TestCase):
                     for target_slug in slugs.values():
                         self.assertNotIn(other_base + target_slug + "/", page.links if target_slug != slug else [], route)
             print(f"AI automation cluster {locale or 'en/'}: {len(titles)} pages; {count} required directed links")
+    def test_openhire_portfolio(self):
+        repository = "https://github.com/ahmadrastibarzoki/openhire-recruitment-platform"
+        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        for prefix in ("", "fa/"):
+            route = "/" + prefix + "projects/openhire/"
+            file = ROOT / route.lstrip("/") / "index.html"
+            page = Page(file)
+            listing = Page(ROOT / prefix / "projects/index.html")
+            self.assertIn(route, listing.links)
+            self.assertIn("https://ahmadrastibarzoki.ir" + route, sitemap)
+            self.assertEqual(page.meta["og:image"], "https://ahmadrastibarzoki.ir/og/openhire-architecture.png")
+            for i in range(1, 6):
+                self.assertIn(repository + f"/releases/tag/v{i}.0.0", page.links)
+            self.assertIn(repository + "/blob/v5.0.0/README.md#rest-endpoints", page.links)
+            self.assertIn(repository + "/actions/runs/47654091010", page.links)
+            text = file.read_text(encoding="utf-8")
+            self.assertIn('sandbox="allow-scripts"', text)
+            self.assertIn('srcdoc=', text)
+            self.assertNotIn('sandbox="allow-scripts allow-same-origin"', text)
+            self.assertIn("SoftwareSourceCode", text)
     def test_identity(self):
         for file in ROOT.rglob("*.html"):
             text = file.read_text(encoding="utf-8")
