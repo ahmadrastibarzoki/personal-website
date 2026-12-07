@@ -4,7 +4,7 @@ description: "Build an n8n AI workflow with a POST webhook, model HTTP request, 
 summary: "An independent hands-on tutorial for building a six-node AI-assisted request intake workflow. Run a deterministic local model API fixture, test successful and rejected requests, then understand how to replace the fixture with a real provider safely."
 category: "AI Automation & Engineering"
 datePublished: 2026-12-02
-dateModified: 2026-12-05
+dateModified: 2026-12-07
 keywords:
   - "n8n AI workflow"
   - "n8n webhook tutorial"
@@ -175,3 +175,5 @@ If the task can be solved entirely with deterministic rules, skip the LLM. If it
 **Can I add Gmail after the response?** Not as a direct consequence of this model result. Design a separate approved execution path with explicit authority, deduplication and auditing.
 
 The point of the exercise is not to maximize the number of nodes. It is to make the boundary between a model's proposal and a system's decision explicit and testable.
+
+For platform choice, billing units and hosting responsibilities, see the [n8n vs Make vs Zapier comparison](/insights/n8n-vs-make-vs-zapier/).
