@@ -1,0 +1,15 @@
+---
+import { createHash } from 'node:crypto';
+import template from '../demos/openhire.html?raw';
+interface Props { lang: 'en' | 'fa' }
+const { lang } = Astro.props;
+const script = template.match(/<script>([\s\S]*?)<\/script>/)?.[1];
+if (!script) throw new Error('OpenHire demo script missing');
+const hash = createHash('sha256').update(script, 'utf8').digest('base64');
+const document = template.replace('__LANG__', lang).replace('__DIR__', lang === 'fa' ? 'rtl' : 'ltr').replace('__HASH__', hash);
+---
+<iframe id="openhire-demo-frame" title={lang === 'fa' ? 'دموی ایزوله OpenHire' : 'Isolated OpenHire demo'} sandbox="allow-scripts" referrerpolicy="no-referrer" loading="lazy" srcdoc={document}></iframe>
+<style>
+iframe{width:100%;height:1000px;border:1px solid var(--line);border-radius:1rem;background:var(--surface);display:block}
+@media(min-width:900px){iframe{height:850px}}
+</style>

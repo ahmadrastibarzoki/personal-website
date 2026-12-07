@@ -1,0 +1,111 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import OpenHireDemo from './OpenHireDemo.astro';
+import { pageUrl } from '../utils/page-url';
+interface Props { lang: 'en' | 'fa' }
+const { lang } = Astro.props;
+const fa = lang === 'fa';
+const prefix = fa ? '/fa' : '';
+const path = prefix + '/projects/openhire/';
+const origin = 'https://ahmadrastibarzoki.ir';
+const repo = 'https://github.com/ahmadrastibarzoki/openhire-recruitment-platform';
+const snapshot = repo + '/tree/v5.0.0';
+const api = repo + '/blob/v5.0.0/README.md#rest-endpoints';
+const ci = repo + '/actions/runs/47654091010';
+const name = 'OpenHire — Recruitment Management Platform';
+const title = fa ? 'OpenHire | نمونه‌کار سامانه مدیریت استخدام و دموی تعاملی' : 'OpenHire Recruitment Management Platform | Interactive Portfolio Demo';
+const description = fa ? 'نمونه‌کار مستقل مدیریت استخدام با پنج نسخه، Python، FastAPI، SQLite و PostgreSQL؛ معماری، شواهد آزمون و دموی ساختگی ایزوله در مرورگر.' : 'Explore a five-release recruitment management platform built with Python, FastAPI, SQLite and PostgreSQL, with architecture, verified CI and an isolated interactive demo.';
+const versions = [
+  ['v1.0.0', 'Excel', fa ? 'فرم استخدام و ذخیره فایل Excel' : 'Application form and Excel persistence'],
+  ['v2.0.0', 'SQLite', fa ? 'انتزاع ذخیره‌سازی و اتصال SQLite' : 'Repository abstraction and SQLite'],
+  ['v3.0.0', 'PostgreSQL', fa ? 'پشتیبانی از PostgreSQL و مهاجرت داده با حفظ شناسه‌ها' : 'PostgreSQL support and idempotent data migration'],
+  ['v4.0.0', 'Admin', fa ? 'پنل مدیریت، جست‌وجو، فیلتر، تغییر وضعیت و خروجی CSV' : 'Admin dashboard, search, filters, stage updates and CSV export'],
+  ['v5.0.0', 'REST API', fa ? 'API احرازهویت‌شده و مستندات OpenAPI' : 'Authenticated REST API and OpenAPI documentation']
+];
+const schema = [{
+  '@type': 'WebPage', '@id': origin+path+'#webpage', name:title, description, inLanguage:lang,
+  mainEntity:{'@id':origin+'/projects/openhire/#software'}
+},{
+  '@type':'SoftwareSourceCode', '@id':origin+'/projects/openhire/#software', name, description: fa ? 'نمونه‌کار مستقل نرم‌افزاری با داده‌های ساختگی؛ نسخه محلی و دموی مرورگری مستقل.' : 'Independent software engineering portfolio project with synthetic data, local source implementation and separate browser simulation.',
+  codeRepository:repo, url:origin+'/projects/openhire/', programmingLanguage:'Python', version:'5.0.0', license:repo+'/blob/v5.0.0/LICENSE',
+  creator:{'@id':origin+'/#person'}
+},{
+  '@type':'BreadcrumbList',itemListElement:[
+    {'@type':'ListItem',position:1,name:fa?'خانه':'Home',item:pageUrl(prefix+'/',Astro.site).href},
+    {'@type':'ListItem',position:2,name:fa?'پروژه‌ها':'Projects',item:origin+prefix+'/projects/'},
+    {'@type':'ListItem',position:3,name:'OpenHire',item:origin+path}
+  ]
+}];
+const endpoints=[
+  ['GET','/api/v1/jobs',fa?'عمومی؛ نقش‌های ساختگی':'Public fictional roles'],
+  ['POST','/api/v1/applications',fa?'Bearer token؛ ثبت درخواست':'Bearer token; create application'],
+  ['GET','/api/v1/applications',fa?'Bearer token؛ فیلتر، limit و offset':'Bearer token; filter, limit and offset'],
+  ['PATCH','/api/v1/applications/{application_id}/status',fa?'Bearer token؛ تغییر وضعیت':'Bearer token; update status']
+];
+---
+<BaseLayout title={title} description={description} lang={lang} schema={schema} image="/images/openhire-architecture.svg" imageAlt={fa?'معماری نسخه محلی OpenHire، مسیر داده و دموی ایزوله مرورگر':'OpenHire local application architecture and isolated browser demo'}>
+<section class="page-hero"><div class="container">
+  <p class="eyebrow">{fa?'نمونه‌کار مستقل · مهندسی نرم‌افزار':'Independent portfolio · Software engineering'}</p>
+  <h1>OpenHire</h1>
+  <p class="lead">{fa?'سامانه مدیریت استخدام — از فرم Excel تا دیتابیس رابطه‌ای، پنل مدیریت و REST API احرازهویت‌شده.':'Recruitment Management Platform — from an Excel-backed form to relational storage, an admin workspace and an authenticated REST API.'}</p>
+  <div class="actions">
+    <a class="button primary" href="#demo">{fa?'اجرای دموی تعاملی':'Try interactive demo'}</a>
+    <a class="button" href={repo} target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="button" href={repo+'/releases'} target="_blank" rel="noopener noreferrer">Releases</a>
+    <a class="button" href="#api">{fa?'مستندات API':'API reference'}</a>
+  </div>
+  <div class="facts">
+    <div><strong>5</strong><span>{fa?'نسخه منتشرشده':'Published releases'}</span></div>
+    <div><strong>13/13</strong><span>{fa?'آزمون نسخه پنجم در CI':'V5 CI tests passed'}</span></div>
+    <div><strong>PostgreSQL</strong><span>{fa?'آزمون یکپارچه‌سازی واقعی':'Real integration test'}</span></div>
+    <div><strong>MIT</strong><span>{fa?'مجوز مخزن':'Repository license'}</span></div>
+  </div>
+  <p class="note">{fa?'این یک نمونه‌کار مستقل و آموزشی است، نه سامانه استخدام یک سازمان یا فرصت شغلی واقعی.':'This is an independent educational portfolio project, not an employer’s recruitment system or an actual job opportunity.'}</p>
+</div></section>
+<section class="section" id="demo"><div class="container">
+  <p class="eyebrow">{fa?'تجربه عملی':'Hands-on preview'}</p>
+  <h2>{fa?'دموی تعاملی استخدام و مدیریت':'Interactive careers & admin demo'}</h2>
+  <p class="note">{fa?'دموی ایستا با شبیه‌سازی سمت مرورگر؛ ابتدا یک درخواست ساختگی ثبت کنید، سپس از تب پنل مدیریت وارد شوید و وضعیت آن را تغییر دهید. نام و ایمیل از قبل ساخته شده‌اند. بازنشانی یا بارگذاری مجدد، داده‌های همین نمونه را به حالت اولیه برمی‌گرداند.':'Static, browser-only simulation: submit a fictional application, open the Admin demo tab, enter the simulated workspace and update its stage. Names and emails are generated; reset or reload restores the initial data.'}</p>
+  <div class="demo-wrap"><OpenHireDemo lang={lang}/></div>
+  <p class="note">{fa?'این دمو Backend، دیتابیس، توکن، حساب کاربری یا احراز هویت واقعی ندارد؛ خروجی CSV نسخه اصلی در این شبیه‌سازی ارائه نشده است. هیچ فرم واقعی ارسال نمی‌شود.':'The simulation does not run the backend, database, token authentication or real user accounts; the original CSV export is not included. No actual application form is transmitted.'}</p>
+</div></section>
+<section class="section"><div class="container">
+  <p class="eyebrow">{fa?'معماری و تصمیم‌های فنی':'Architecture & engineering decisions'}</p>
+  <h2>{fa?'دو محیط مستقل؛ کد محلی و دموی مرورگر':'Two distinct environments: local source and browser demo'}</h2>
+  <img class="architecture" src="/images/openhire-architecture.svg" width="1600" height="900" alt={fa?'کد محلی FastAPI به Repository و SQLite یا PostgreSQL متصل است؛ دموی مرورگر هیچ ارتباطی با Backend ندارد.':'Local FastAPI connects to a repository and SQLite or PostgreSQL; browser simulation has no backend connection.'} loading="lazy" decoding="async" />
+  <div class="grid">
+    <article class="card"><h3>{fa?'لایه برنامه محلی':'Local application'}</h3><p>{fa?'FastAPI فرم HTML و API JSON را با مدل اعتبارسنجی مشترک ارائه می‌کند. پنل مدیریت در نسخه اصلی از Session و CSRF استفاده می‌کند.':'FastAPI serves HTML forms and JSON endpoints using shared validation models. The local admin uses session authentication and CSRF controls.'}</p></article>
+    <article class="card"><h3>{fa?'ذخیره‌سازی و مهاجرت':'Persistence & migration'}</h3><p>{fa?'Repository دسترسی به داده را جدا می‌کند؛ SQLAlchemy، SQLite پیش‌فرض و PostgreSQL اختیاری را فراهم می‌کند. مهاجرت شناسه‌ها و زمان ثبت را حفظ می‌کند؛ ذخیره همزمان در دو پایگاه انجام نمی‌شود.':'The repository separates storage from application logic. SQLAlchemy supports default SQLite and optional PostgreSQL. Migration preserves IDs and timestamps without dual writes.'}</p></article>
+    <article class="card"><h3>{fa?'ایزولاسیون دمو':'Demo isolation'}</h3><p>{fa?'دمو در iframe با مبدأ ایزوله و محدودیت اسکریپت و شبکه اجرا می‌شود؛ وضعیت فقط در حافظه JavaScript همین نمونه است و هیچ اتصال به Backend یا سرویس سازمانی ندارد.':'The demo runs inside a sandboxed iframe with restricted scripts and networking. State is in JavaScript memory only, without backend or organizational service connections.'}</p></article>
+  </div>
+  <p><a class="inline-link" href={repo+'/blob/v5.0.0/docs/ARCHITECTURE.md'}>{fa?'معماری کامل نسخه پنجم':'Full V5 architecture'}</a> · <a class="inline-link" href={repo+'/blob/v5.0.0/SECURITY.md'}>{fa?'سیاست امنیتی مخزن':'Repository security policy'}</a></p>
+</div></section>
+<section class="section"><div class="container">
+  <p class="eyebrow">Releases</p><h2>{fa?'پنج مرحله توسعه قابل بررسی':'Five inspectable development milestones'}</h2>
+  <div class="versions">{versions.map(([version,technology,summary])=><article class="version"><span class="tag" dir="ltr">{version}</span><h3 dir="ltr">{technology}</h3><p>{summary}</p><a class="inline-link" href={repo+'/releases/tag/'+version}>{fa?'مشاهده نسخه':'View release'}</a></article>)}</div>
+  <h3 class="stack-title">{fa?'فناوری‌ها':'Technology stack'}</h3>
+  <div class="stack" dir="ltr">{['Python','FastAPI','SQLAlchemy','SQLite','PostgreSQL','HTML','CSS','GitHub Actions'].map(t=><span>{t}</span>)}</div>
+</div></section>
+<section class="section" id="api"><div class="container">
+  <p class="eyebrow">REST API / OpenAPI</p><h2>{fa?'قرارداد API نسخه اصلی':'Source application API contract'}</h2>
+  <p>{fa?'این مسیرها در Backend محلی نسخه پنجم وجود دارند، نه در دموی آنلاین. برای Swagger UI، نسخه محلی را طبق README اجرا کنید و /docs را روی همان میزبان محلی باز کنید.':'These endpoints belong to the local V5 backend, not the online simulation. To use Swagger UI, run the source locally following the README and open /docs on that local host.'}</p>
+  <div class="endpoints">{endpoints.map(([method,route,access])=><div><code dir="ltr">{method}</code><code dir="ltr">{route}</code><span>{access}</span></div>)}</div>
+  <div class="actions"><a class="button primary" href={api}>{fa?'مستندات API و نمونه درخواست':'API reference and sample request'}</a><a class="button" href={snapshot}>{fa?'کد نسخه پنجم':'V5 source'}</a></div>
+</div></section>
+<section class="section"><div class="container">
+  <p class="eyebrow">{fa?'شواهد و محدودیت‌ها':'Evidence & limitations'}</p><h2>{fa?'آزمون موفق، نه گواهی امنیت Production':'Passing tests, not production security certification'}</h2>
+  <p>{fa?'در ۶ دسامبر ۲۰۲۶ اجرای CI نسخه پنجم ۱۳ آزمون موفق و یک هشدار داشت؛ PostgreSQL 16 نیز به‌صورت سرویس واقعی فعال بود. آزمون‌ها اعتبارسنجی، ذخیره، مهاجرت، احراز هویت، CSRF و مجوز API را پوشش می‌دهند.':'On December 6, 2026 the V5 CI run reported 13 passing tests and one warning, including a real PostgreSQL 16 service. Tests cover validation, persistence, migration, authentication, CSRF and API authorization.'}</p>
+  <p>{fa?'پیش از استقرار واقعی، تقویت احراز هویت و RBAC، محدودیت نرخ، ثبت رخداد، سیاست حریم خصوصی و نگهداری داده، بررسی وابستگی‌ها، پشتیبان‌گیری و ارزیابی امنیت ضروری است. این صفحه ادعای آمادگی سازمانی یا استقرار Backend ندارد.':'Real deployment would require stronger authentication and RBAC, rate limiting, audit logs, privacy and retention controls, dependency review, backup and security assessment. This page does not claim enterprise readiness or a deployed backend.'}</p>
+  <div class="actions"><a class="button" href={ci}>{fa?'مشاهده اجرای CI':'Inspect CI run'}</a><a class="button" href={repo+'/blob/v5.0.0/docs/VALIDATION.md'}>{fa?'مستندات اعتبارسنجی':'Validation notes'}</a><a class="button" href={prefix+'/projects/'}>{fa?'بازگشت به پروژه‌ها':'Back to projects'}</a></div>
+</div></section>
+</BaseLayout>
+<style>
+.facts,.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:.9rem;margin-top:1.6rem}
+.facts div,.version,.endpoints div{border:1px solid var(--line);border-radius:1rem;background:var(--surface);padding:1rem;min-width:0}
+.facts strong,.facts span{display:block}.facts strong{font-size:clamp(1.15rem,2.4vw,1.7rem)}.facts span,.note{color:var(--muted);font-size:.94rem}.note{max-width:90ch;line-height:1.8}
+.version h3{margin:.25rem 0}.version p{color:var(--muted)}
+.architecture{width:100%;height:auto;max-width:1000px;margin:1.5rem auto;border-radius:1rem}
+.demo-wrap{margin:1rem 0}.stack{display:flex;flex-wrap:wrap;gap:.5rem}.stack span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.4rem .8rem}.stack-title{margin:1.5rem 0 .75rem}
+.endpoints{display:grid;gap:.55rem;margin:1rem 0}.endpoints div{display:grid;grid-template-columns:80px minmax(0,1.3fr) minmax(0,1fr);align-items:start;gap:.6rem}.endpoints code{overflow-wrap:anywhere;white-space:normal}.endpoints span{color:var(--muted)}
+@media(max-width:680px){.endpoints div{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
