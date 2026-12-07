@@ -26,7 +26,7 @@ class OpenHireBrowser(unittest.TestCase):
         for route in ROUTES:
             for viewport in ({"width": 390, "height": 844}, {"width": 1440, "height": 1000}):
                 with self.subTest(route=route, viewport=viewport):
-                    context = self.browser.new_context(viewport=viewport, service_workers="block", color_scheme="light")
+                    context = self.browser.new_context(viewport=viewport, color_scheme="light")
                     try:
                         requests = []
                         external = []
@@ -61,10 +61,11 @@ class OpenHireBrowser(unittest.TestCase):
                             const result = {};
                             try { void parent.document; result.parentBlocked = false; } catch { result.parentBlocked = true; }
                             try { void localStorage.length; result.storageBlocked = false; } catch { result.storageBlocked = true; }
+                            try { void navigator.serviceWorker; result.workerBlocked = false; } catch { result.workerBlocked = true; }
                             try { await fetch('http://127.0.0.1:8768/openhire-network-probe'); result.fetchBlocked = false; } catch { result.fetchBlocked = true; }
                             return result;
                         }""")
-                        self.assertEqual(isolation, {"parentBlocked": True, "storageBlocked": True, "fetchBlocked": True})
+                        self.assertEqual(isolation, {"parentBlocked": True, "storageBlocked": True, "workerBlocked": True, "fetchBlocked": True})
                         frame.locator("#submit").click()
                         expect(frame.locator("#message")).not_to_have_text("")
                         frame.locator("#job").select_option("software-engineer")
@@ -124,7 +125,7 @@ class OpenHireBrowser(unittest.TestCase):
                         context.close()
 
     def test_separate_instances(self):
-        context = self.browser.new_context(service_workers="block")
+        context = self.browser.new_context()
         try:
             context.route("**/*", lambda route: route.continue_() if route.request.url.startswith(ORIGIN + "/") else route.abort())
             a = context.new_page()
