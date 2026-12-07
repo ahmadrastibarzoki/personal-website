@@ -4,7 +4,7 @@ description: "Choose between rule-based automation, bounded AI workflows and age
 summary: "A model response or a successful API call is not the same as a useful outcome. Reliable AI products make the next action clear, separate suggestions from permissions, explain uncertainty, recover from errors and measure whether people can complete real tasks."
 category: "Applied AI & Product Engineering"
 datePublished: 2026-11-04
-dateModified: 2026-12-05
+dateModified: 2026-12-07
 keywords:
   - "AI product engineering"
   - "AI user experience"
@@ -181,3 +181,5 @@ Improving an AI product often means writing less clever model-facing code and do
 The best next milestone is not always a new model capability. Sometimes it is the moment a person no longer needs a developer beside them to understand what the system did—or did not do.
 
 **Related:** [A deeper technical look at task approval boundaries, MCP and APIs](/insights/ai-task-management-portal-mcp-approval-gates/) · [Why long-running AI projects need reliable context](/insights/chathandoffkit-persistent-ai-project-memory/)
+
+For platform choice, billing units and hosting responsibilities, see the [n8n vs Make vs Zapier comparison](/insights/n8n-vs-make-vs-zapier/).
