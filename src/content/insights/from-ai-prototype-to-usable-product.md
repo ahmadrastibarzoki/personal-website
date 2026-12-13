@@ -183,3 +183,5 @@ The best next milestone is not always a new model capability. Sometimes it is th
 **Related:** [A deeper technical look at task approval boundaries, MCP and APIs](/insights/ai-task-management-portal-mcp-approval-gates/) · [Why long-running AI projects need reliable context](/insights/chathandoffkit-persistent-ai-project-memory/)
 
 For platform choice, billing units and hosting responsibilities, see the [n8n vs Make vs Zapier comparison](/insights/n8n-vs-make-vs-zapier/).
+
+For local inference deployment, see the [Ollama model-size and context memory guide](/insights/ollama-local-model-context-memory/) before selecting a runtime.

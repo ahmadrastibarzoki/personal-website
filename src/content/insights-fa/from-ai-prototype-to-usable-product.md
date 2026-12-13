@@ -183,3 +183,5 @@ UX خوب فقط به ظاهر زیبا محدود نمی‌شود. کاربر �
 **مطالب مرتبط:** [مرزهای تأیید انسانی، MCP و API در مدیریت تسک](/fa/insights/ai-task-management-portal-mcp-approval-gates/) · [حافظه پایدار پروژه‌های هوش مصنوعی](/fa/insights/chathandoffkit-persistent-ai-project-memory/)
 
 برای مقایسه واحدهای هزینه، مسئولیت میزبانی و انتخاب پلتفرم، [مقایسه n8n، Make و Zapier](/fa/insights/n8n-vs-make-vs-zapier/) را بخوانید.
+
+برای استقرار مدل محلی، پیش از انتخاب Runtime، [راهنمای اندازه مدل و Context در Ollama](/fa/insights/ollama-local-model-context-memory/) را بررسی کنید.

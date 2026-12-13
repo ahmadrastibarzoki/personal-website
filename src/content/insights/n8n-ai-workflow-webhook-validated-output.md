@@ -177,3 +177,5 @@ If the task can be solved entirely with deterministic rules, skip the LLM. If it
 The point of the exercise is not to maximize the number of nodes. It is to make the boundary between a model's proposal and a system's decision explicit and testable.
 
 For platform choice, billing units and hosting responsibilities, see the [n8n vs Make vs Zapier comparison](/insights/n8n-vs-make-vs-zapier/).
+
+For a locally hosted language-model backend, use the [Ollama memory and context diagnostic guide](/insights/ollama-local-model-context-memory/) to measure headroom separately from workflow validation.

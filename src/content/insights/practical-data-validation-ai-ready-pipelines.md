@@ -192,3 +192,5 @@ The freshness and reconciliation checks here assess the input dataset against an
 An AI application can produce an impressive answer from the wrong dataset. Before asking whether a model is powerful enough, ask whether **the incoming information is complete, current and reconcilable—and whether the system knows when to stop**.
 
 **Related reading:** [From AI prototype to usable product](/insights/from-ai-prototype-to-usable-product/) · [Analytics engineering in practice](/insights/retail-analytics-engineering/) · [SEO/GEO and trustworthy measurement](/insights/seo-geo-ai-search-foundations/)
+
+When local inference is part of the pipeline, distinguish [Ollama model size and runtime memory](/insights/ollama-local-model-context-memory/) from the data-validation budget.

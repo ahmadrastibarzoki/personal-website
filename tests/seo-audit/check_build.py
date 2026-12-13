@@ -187,5 +187,30 @@ class BuildChecks(unittest.TestCase):
         self.assertGreaterEqual(count, 18)
         print(f"Verified {len(diagrams)} raster files; {count} HTML pages reference raster share cards")
 
+    def test_ollama_bilingual_guide(self):
+        slug = "ollama-local-model-context-memory"
+        origin = "https://ahmadrastibarzoki.ir"
+        related = ["from-ai-prototype-to-usable-product", "n8n-ai-workflow-webhook-validated-output", "practical-data-validation-ai-ready-pipelines"]
+        for prefix in ("", "fa/"):
+            route = "/" + prefix + "insights/" + slug + "/"
+            file = ROOT / route.lstrip("/") / "index.html"
+            page = Page(file)
+            html = file.read_text(encoding="utf-8")
+            self.assertEqual(page.meta["og:url"], origin + route)
+            self.assertEqual(page.meta["og:image"], origin + "/og/ollama-local-memory.png")
+            self.assertIn("BlogPosting", html)
+            self.assertIn("BreadcrumbList", html)
+            self.assertIn("context_length", html)
+            self.assertIn("keep_alive", html)
+            self.assertIn("https://docs.ollama.com/api/ps", page.links)
+            self.assertIn(origin + route, (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+            self.assertIn(origin + route, (ROOT / prefix / "rss.xml").read_text(encoding="utf-8"))
+            alts = {x["hreflang"]: x["href"] for x in page.link_tags if "hreflang" in x}
+            self.assertEqual(alts, {"en": origin + "/insights/" + slug + "/", "fa": origin + "/fa/insights/" + slug + "/", "x-default": origin + "/insights/" + slug + "/"})
+            for target in related:
+                href = "/" + prefix + "insights/" + target + "/"
+                self.assertIn(href, page.links)
+                self.assertIn(route, Page(ROOT / href.lstrip("/") / "index.html").links)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
