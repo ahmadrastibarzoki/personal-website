@@ -3,8 +3,8 @@ title: "Running Ollama Locally: Model Size, Context Length and Memory Troublesho
 description: "Diagnose Ollama memory usage, choose model quantization and context, inspect CPU/GPU offloading, and run a controlled local memory experiment."
 summary: "Model file size is not runtime memory. Separate stored weights, KV cache and runtime overhead; verify actual context and CPU/GPU placement with a reproducible local measurement protocol. Numerical examples are theoretical, not hardware benchmarks."
 category: "AI Automation & Engineering"
-datePublished: 2026-12-14
-dateModified: 2026-12-14
+datePublished: 2026-12-13
+dateModified: 2026-12-13
 keywords:
   - "Ollama local LLM"
   - "Ollama memory troubleshooting"
