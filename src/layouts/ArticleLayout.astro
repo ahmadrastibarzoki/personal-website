@@ -101,6 +101,9 @@ const breadcrumbSchema = {
         <div class="article-meta">
           <a href="/about/" rel="author">Ahmad Rasti Barzoki</a>
           <span aria-hidden="true">·</span>
+          {data.editorialDate && data.editorialDate.getTime() !== data.datePublished.getTime() && (
+            <><time datetime={data.editorialDate.toISOString()} data-date-kind="editorial">Editorial date {formatInsightDate(data.editorialDate)}</time><span aria-hidden="true">·</span></>
+          )}
           <time datetime={publishedISO}>Published {formatInsightDate(data.datePublished)}</time>
           {wasModified && (
             <>

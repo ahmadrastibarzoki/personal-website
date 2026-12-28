@@ -230,5 +230,25 @@ class BuildChecks(unittest.TestCase):
         self.assertEqual((ROOT / "downloads/ai-integration-lab/fixture.py").read_bytes(),
                          Path("public/downloads/ai-integration-lab/fixture.py").read_bytes())
 
+    def test_december_editorial_dates_preserve_actual_publication(self):
+        dates = {"mcp-vs-api-vs-webhook": "2026-12-18", "rag-business-rules-n8n": "2026-12-23", "ai-agent-testing-checklist": "2026-12-28"}
+        actual = "2026-12-28T00:00:00.000Z"
+        for prefix in ("", "fa/"):
+            feed = ET.parse(ROOT / prefix / "rss.xml")
+            items = {x.findtext("link"): x.findtext("pubDate") for x in feed.findall("channel/item")}
+            for slug, editorial in dates.items():
+                route = "/" + prefix + "insights/" + slug + "/"
+                file = ROOT / route.lstrip("/") / "index.html"
+                html = file.read_text(encoding="utf-8")
+                self.assertEqual(Page(file).meta["article:published_time"], actual)
+                self.assertIn('datetime="' + actual + '"', html)
+                self.assertIn("28 Dec 2026", items["https://ahmadrastibarzoki.ir" + route])
+                if editorial != "2026-12-28":
+                    self.assertIn('datetime="' + editorial + 'T00:00:00.000Z"', html)
+                    self.assertIn('data-date-kind="editorial"', html)
+            archive = (ROOT / prefix / "insights" / "index.html").read_text(encoding="utf-8")
+            self.assertIn('datetime="2026-12-18T00:00:00.000Z"', archive)
+            self.assertIn('datetime="2026-12-23T00:00:00.000Z"', archive)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

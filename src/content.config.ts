@@ -8,6 +8,7 @@ const schema = z.object({
   summary: z.string().min(50).max(600),
   category: z.string().min(2).max(80),
   datePublished: z.coerce.date(),
+  editorialDate: z.coerce.date().optional(),
   dateModified: z.coerce.date().optional(),
   keywords: z.array(z.string().min(2).max(80)).min(3).max(14),
   image: z.string().min(2),

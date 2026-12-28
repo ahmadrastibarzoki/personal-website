@@ -4,6 +4,7 @@ description: "Learn when to use HTTP APIs, webhooks and MCP together, using a fi
 summary: "A practical comparison of three complementary interfaces, with a fictional inventory example, a read-only tool contract, and reproducible offline checks. The example is not a deployed MCP server."
 category: "AI Automation & Engineering"
 datePublished: 2026-12-28
+editorialDate: 2026-12-18
 dateModified: 2026-12-28
 keywords:
   - "MCP vs API"

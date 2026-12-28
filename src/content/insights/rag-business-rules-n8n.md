@@ -4,6 +4,7 @@ description: "Design a grounded n8n RAG workflow for fictional business policies
 summary: "A practical, reproducible design for answering business-rule questions, keeping policy versions and access controls explicit. A deterministic offline fixture checks evidence selection; model and n8n runtime are not benchmarked."
 category: "AI Automation & Engineering"
 datePublished: 2026-12-28
+editorialDate: 2026-12-23
 dateModified: 2026-12-28
 keywords:
   - "n8n RAG tutorial"
