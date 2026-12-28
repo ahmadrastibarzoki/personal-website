@@ -58,6 +58,9 @@ const breadcrumbSchema = {
         <div class="article-meta">
           <a href="/fa/about/" rel="author">احمد راستی برزکی</a>
           <span aria-hidden="true">·</span>
+          {data.editorialDate && data.editorialDate.getTime() !== data.datePublished.getTime() && (
+            <><time datetime={data.editorialDate.toISOString()} data-date-kind="editorial">تاریخ یادداشت: {formatPersianInsightDate(data.editorialDate)}</time><span aria-hidden="true">·</span></>
+          )}
           <time datetime={publishedISO}>انتشار: {formatPersianInsightDate(data.datePublished)}</time>
           {wasModified && <><span aria-hidden="true">·</span><time datetime={modifiedISO}>به‌روزرسانی: {formatPersianInsightDate(modifiedDate)}</time></>}
           <span aria-hidden="true">·</span><span>{readingMinutes} دقیقه مطالعه</span>

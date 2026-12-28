@@ -4,6 +4,7 @@ description: "Build a repeatable AI agent test checklist covering tool contracts
 summary: "A release-oriented guide for testing agents through deterministic boundary assertions and controlled model evaluations; includes an offline synthetic fixture and explicit limits."
 category: "AI Automation & Engineering"
 datePublished: 2026-12-28
+editorialDate: 2026-12-28
 dateModified: 2026-12-28
 keywords:
   - "AI agent testing checklist"

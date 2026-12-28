@@ -109,10 +109,11 @@ const listSchema = {
             <div class="insight-card-meta">
               <span class="tag">{post.data.category}</span>
               <span>
-                <time datetime={post.data.datePublished.toISOString()}>
+                <time datetime={(post.data.editorialDate ?? post.data.datePublished).toISOString()}>
+                  {post.data.editorialDate && post.data.editorialDate.getTime() !== post.data.datePublished.getTime() && (isFa ? "تاریخ یادداشت: " : "Editorial date ")}
                   {isFa
-                    ? formatPersianInsightDate(post.data.datePublished)
-                    : formatInsightDate(post.data.datePublished)}
+                    ? formatPersianInsightDate(post.data.editorialDate ?? post.data.datePublished)
+                    : formatInsightDate(post.data.editorialDate ?? post.data.datePublished)}
                 </time>
                 {' · '}
                 {isFa ? `${estimateReadingMinutes(post.body)} دقیقه مطالعه` : estimateReadingTime(post.body)}

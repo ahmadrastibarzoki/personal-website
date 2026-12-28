@@ -10,11 +10,11 @@ export type PersianInsightEntry = CollectionEntry<'insightsFa'>;
 
 export async function getPublishedInsights() {
   return (await getCollection('insights',({data})=>!data.draft))
-    .sort((a,b)=>b.data.datePublished.getTime()-a.data.datePublished.getTime());
+    .sort((a,b)=>b.data.datePublished.getTime()-a.data.datePublished.getTime() || (b.data.editorialDate ?? b.data.datePublished).getTime()-(a.data.editorialDate ?? a.data.datePublished).getTime());
 }
 export async function getPublishedPersianInsights() {
   return (await getCollection('insightsFa',({data})=>!data.draft))
-    .sort((a,b)=>b.data.datePublished.getTime()-a.data.datePublished.getTime());
+    .sort((a,b)=>b.data.datePublished.getTime()-a.data.datePublished.getTime() || (b.data.editorialDate ?? b.data.datePublished).getTime()-(a.data.editorialDate ?? a.data.datePublished).getTime());
 }
 export function estimateReadingMinutes(body='') {
   const t=body.replace(/```[\s\S]*?```/g,' ').replace(/`[^`]*`/g,' ')

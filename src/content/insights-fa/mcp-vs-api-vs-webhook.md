@@ -4,6 +4,7 @@ description: "تفاوت API، Webhook و MCP را با مثال ساختگی م
 summary: "مقایسه سه روش مکمل اتصال سامانه‌ها با مثال ساختگی انبار، قرارداد ابزار فقط خواندنی و آزمون آفلاین قابل تکرار؛ نمونه یک MCP Server مستقرشده نیست."
 category: "اتوماسیون و مهندسی هوش مصنوعی"
 datePublished: 2026-12-28
+editorialDate: 2026-12-18
 dateModified: 2026-12-28
 keywords:
   - "تفاوت MCP و API"
