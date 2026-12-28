@@ -179,3 +179,5 @@ python acceptance.py
 برای مقایسه واحدهای هزینه، مسئولیت میزبانی و انتخاب پلتفرم، [مقایسه n8n، Make و Zapier](/fa/insights/n8n-vs-make-vs-zapier/) را بخوانید.
 
 اگر مدل زبانی را محلی اجرا می‌کنید، از [راهنمای عیب‌یابی حافظه و Context در Ollama](/fa/insights/ollama-local-model-context-memory/) برای بررسی ظرفیت اجرا مستقل از اعتبارسنجی گردش‌کار استفاده کنید.
+
+راهنماهای مرتبط: [تفاوت MCP، API و Webhook؛ الگوهای عملی یکپارچه‌سازی](/fa/insights/mcp-vs-api-vs-webhook/) · [پیاده‌سازی RAG برای قوانین کسب‌وکار در n8n؛ بازیابی و ارزیابی](/fa/insights/rag-business-rules-n8n/).

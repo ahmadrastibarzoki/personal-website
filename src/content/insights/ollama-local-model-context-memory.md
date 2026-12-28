@@ -164,3 +164,5 @@ For designing the surrounding workflow, see [from AI prototype to usable product
 **Does a larger context always improve answer quality?** No. Relevant context, the model's supported window and the task's evaluation matter.
 
 **Can I determine peak VRAM from ollama ps alone?** No. It shows the current loaded-model state, not a sampled device-wide peak.
+
+Related practical guides: [RAG for Business Rules in n8n: Retrieval, Chunking and Evaluation](/insights/rag-business-rules-n8n/).

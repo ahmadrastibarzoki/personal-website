@@ -179,3 +179,5 @@ The point of the exercise is not to maximize the number of nodes. It is to make 
 For platform choice, billing units and hosting responsibilities, see the [n8n vs Make vs Zapier comparison](/insights/n8n-vs-make-vs-zapier/).
 
 For a locally hosted language-model backend, use the [Ollama memory and context diagnostic guide](/insights/ollama-local-model-context-memory/) to measure headroom separately from workflow validation.
+
+Related practical guides: [MCP vs API vs Webhook: Practical Integration Patterns](/insights/mcp-vs-api-vs-webhook/) · [RAG for Business Rules in n8n: Retrieval, Chunking and Evaluation](/insights/rag-business-rules-n8n/).

@@ -237,3 +237,5 @@ This article is an **original design walkthrough** informed by the primary refer
 My public [AI task-management portal mock](https://github.com/ahmadrastibarzoki/personal-website/tree/main/showcases/ai-task-management-portal) is an isolated, preview-only example; it does not perform production write operations. For related context, read [From AI prototype to usable product](/insights/from-ai-prototype-to-usable-product/), [AI task-management portal: MCP and approval gates](/insights/ai-task-management-portal-mcp-approval-gates/), and [Practical data validation for AI-ready pipelines](/insights/practical-data-validation-ai-ready-pipelines/).
 
 **Bottom line:** human oversight is a *system property*, not a prompt. A trustworthy action needs a specific proposal, a real policy boundary, an informed reviewer, controlled execution, evidence of its outcome and a safe answer when the outcome is unknown.
+
+Related practical guides: [MCP vs API vs Webhook: Practical Integration Patterns](/insights/mcp-vs-api-vs-webhook/) · [AI Agent Testing Checklist: Tools, Permissions and Failure Modes](/insights/ai-agent-testing-checklist/).
