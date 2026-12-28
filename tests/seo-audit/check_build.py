@@ -212,5 +212,23 @@ class BuildChecks(unittest.TestCase):
                 self.assertIn(href, page.links)
                 self.assertIn(route, Page(ROOT / href.lstrip("/") / "index.html").links)
 
+    def test_december_integration_lab(self):
+        origin = "https://ahmadrastibarzoki.ir"
+        pairs = [["mcp-vs-api-vs-webhook","mcp-api-webhook-integration"],["rag-business-rules-n8n","rag-business-rules"],["ai-agent-testing-checklist","ai-agent-testing"]]
+        for prefix in ("", "fa/"):
+            for slug, image in pairs:
+                route = "/" + prefix + "insights/" + slug + "/"
+                page = Page(ROOT / route.lstrip("/") / "index.html")
+                self.assertEqual(page.meta["og:url"], origin + route)
+                self.assertEqual(page.meta["og:image"], origin + "/og/" + image + ".png")
+                self.assertIn("/downloads/ai-integration-lab/fixture.py", page.links)
+                self.assertIn(origin + route, (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+                self.assertIn(origin + route, (ROOT / prefix / "rss.xml").read_text(encoding="utf-8"))
+                alts = {x["hreflang"]: x["href"] for x in page.link_tags if "hreflang" in x}
+                self.assertEqual(alts["en"], origin + "/insights/" + slug + "/")
+                self.assertEqual(alts["fa"], origin + "/fa/insights/" + slug + "/")
+        self.assertEqual((ROOT / "downloads/ai-integration-lab/fixture.py").read_bytes(),
+                         Path("public/downloads/ai-integration-lab/fixture.py").read_bytes())
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

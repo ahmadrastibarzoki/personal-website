@@ -104,3 +104,5 @@ jobs:
           grep -q "$SLUG" dist/sitemap.xml
           grep -q "$SLUG" dist/rss.xml
           grep -q "$SLUG" dist/fa/rss.xml
+      - name: Run offline synthetic integration and policy checks
+        run: python3 public/downloads/ai-integration-lab/fixture.py
